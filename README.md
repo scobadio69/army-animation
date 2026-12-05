@@ -3,7 +3,7 @@
 India Defence Stories: an Antigravity skill plus a low-spec three.js + Remotion engine that researches three
 source-backed India defence-history stories, waits for you to pick one, and produces a 60–100 s vertical animated short
 (Hinglish narration via Cartesia, identity reveal, sources slate). See **`.agents/skills/india-defence-stories/README.md`**
-for setup and the first prompt. v1 uses 2D toon characters on billboards; **army animation v2** uses 3D characters.
+for setup and the first prompt.
 
 Built on [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) (MIT, see `LICENSE`).
 The upstream reference frames and contact sheets (`references/frames/`, `references/sheets/`) are **not** included here;
