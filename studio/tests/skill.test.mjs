@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { REPO, SKILL } from "./helpers.mjs";
 
-const md = fs.readFileSync(path.join(SKILL, "SKILL.md"), "utf8");
+const md = fs.readFileSync(path.join(SKILL, "SKILL.md"), "utf8").replace(/\r\n/g, "\n"); // CRLF checkouts on Windows
 const fm = md.match(/^---\n([\s\S]*?)\n---\n/);
 
 test("SKILL.md lives where Antigravity discovers workspace skills", () => {
