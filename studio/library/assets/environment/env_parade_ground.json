@@ -1,0 +1,32 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "env_parade_ground",
+  "assetType": "environment",
+  "displayName": "Parade ground (generic)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "parade",
+    "ceremony",
+    "award"
+  ],
+  "renderer": {
+    "type": "proc-environment",
+    "params": {
+      "kind": "parade_ground",
+      "seed": 7
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic procedural terrain; not a likeness of a specific real place.",
+    "reconstructionLabelRequired": true
+  }
+}

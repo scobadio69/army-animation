@@ -1,0 +1,31 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "prp_tent",
+  "assetType": "prop",
+  "displayName": "Ridge tent (generic)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "tent",
+    "camp",
+    "ridge tent"
+  ],
+  "renderer": {
+    "type": "proc-prop",
+    "params": {
+      "type": "tent"
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic prop.",
+    "reconstructionLabelRequired": false
+  }
+}

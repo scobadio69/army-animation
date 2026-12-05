@@ -1,0 +1,20 @@
+{
+  "_comment": "Copy entries into episode.json → storyboard.shots. Shots must be in line order; each starts with its first line. Use library assets (ids assets:find). No maps of real borders, no unit insignia, no weapon detail.",
+  "shots": [
+    {
+      "shotId": "SH01",
+      "lineIds": ["L01"],
+      "purpose": "hook: establish the world",
+      "environment": "env_himalaya_snow",
+      "timeOfDay": "dawn",
+      "weather": "snow",
+      "camera": { "move": "establish_glide", "framing": "wide", "focus": 0, "side": 1 },
+      "actors": [{ "assetId": "chr_army_officer_generic", "x": 0, "z": 0, "pose": "stand", "facing": "front", "expr": "stern" }],
+      "vehicles": [],
+      "props": [{ "assetId": "prp_flag_india", "x": 2.5, "z": -2 }],
+      "onScreenText": { "text": "Place, Year", "kind": "place" },
+      "accuracyNote": "Generic terrain and uniform; not a likeness of the real location or people.",
+      "reconstruction": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "prp_field_gun_display",
+  "assetType": "prop",
+  "displayName": "Field gun on display plinth (generic)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "gun",
+    "artillery",
+    "memorial",
+    "museum",
+    "display"
+  ],
+  "renderer": {
+    "type": "proc-prop",
+    "params": {
+      "type": "field_gun_display"
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic towed-gun silhouette on a plinth, barrel at rest. Museum/memorial/parade display context only; not a specific model; never shown firing.",
+    "reconstructionLabelRequired": false
+  }
+}

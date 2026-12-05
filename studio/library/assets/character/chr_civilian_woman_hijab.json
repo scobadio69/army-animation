@@ -1,0 +1,63 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_civilian_woman_hijab",
+  "assetType": "character",
+  "displayName": "Civilian woman (salwar-kameez, hijab)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "civilian",
+    "woman",
+    "hijab",
+    "salwar kameez",
+    "muslim",
+    "religious-dress"
+  ],
+  "realness": "generic",
+  "era": "generic",
+  "service": "civilian",
+  "role": "Civilian woman (salwar-kameez, hijab)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#5a3b2a",
+        "rifle": false,
+        "jacket": "#4f7a6a",
+        "dress": "#4f7a6a",
+        "pants": "#3b3f52",
+        "hat": "hijab",
+        "hatColor": "#2f4f6f",
+        "skin": "#ecd0b6"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic everyday clothing, drawn respectfully; not a likeness of any real person.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

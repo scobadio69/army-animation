@@ -1,0 +1,63 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_civilian_man_turban",
+  "assetType": "character",
+  "displayName": "Civilian man (turban, beard)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "civilian",
+    "man",
+    "turban",
+    "sikh",
+    "religious-dress"
+  ],
+  "realness": "generic",
+  "era": "generic",
+  "service": "civilian",
+  "role": "Civilian man (turban, beard)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#5a3b2a",
+        "rifle": false,
+        "jacket": "#3f6fb5",
+        "tunic": "#3f6fb5",
+        "pants": "#efe9da",
+        "hat": "turban",
+        "hatColor": "#c9822f",
+        "beard": "#1e1714",
+        "skin": "#f5c9a0"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic everyday clothing, drawn respectfully; not a likeness of any real person.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

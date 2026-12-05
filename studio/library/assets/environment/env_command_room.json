@@ -1,0 +1,33 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "env_command_room",
+  "assetType": "environment",
+  "displayName": "Command room (generic interior)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "interior",
+    "office",
+    "control room",
+    "headquarters"
+  ],
+  "renderer": {
+    "type": "proc-environment",
+    "params": {
+      "kind": "command_room",
+      "seed": 7
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic interior with blank status screens; no maps, no real systems, no readable data.",
+    "reconstructionLabelRequired": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_civilian_woman_burqa_niqab",
+  "assetType": "character",
+  "displayName": "Civilian woman (black burqa with niqab)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "civilian",
+    "woman",
+    "burqa",
+    "niqab",
+    "abaya",
+    "muslim",
+    "religious-dress"
+  ],
+  "realness": "generic",
+  "era": "generic",
+  "service": "civilian",
+  "role": "Civilian woman (black burqa with niqab)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#2a2526",
+        "rifle": false,
+        "jacket": "#1d1d22",
+        "robe": "#1d1d22",
+        "pants": "#1d1d22",
+        "hat": "hijab",
+        "hatColor": "#151518",
+        "niqab": "#151518",
+        "skin": "#d9ad85"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic everyday clothing, drawn respectfully; not a likeness of any real person.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "india-defence-stories-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Renderer + production CLI for the India Defence Stories skill: native 9:16 low-spec three.js + Remotion shorts, Cartesia narration, schema validation and QA.",
+  "type": "module",
+  "scripts": {
+    "ids": "node cli/ids.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test \"tests/**/*.test.mjs\"",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.8.3"
+  }
+}

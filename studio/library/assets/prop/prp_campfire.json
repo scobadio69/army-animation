@@ -1,0 +1,31 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "prp_campfire",
+  "assetType": "prop",
+  "displayName": "Campfire",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "fire",
+    "camp",
+    "night"
+  ],
+  "renderer": {
+    "type": "proc-prop",
+    "params": {
+      "type": "campfire"
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic prop.",
+    "reconstructionLabelRequired": false
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "veh_transport_aircraft",
+  "assetType": "vehicle",
+  "displayName": "Transport aircraft (generic)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "aircraft",
+    "transport",
+    "airlift",
+    "evacuation"
+  ],
+  "service": "air_force",
+  "renderer": {
+    "type": "proc-vehicle",
+    "params": {
+      "type": "transport_aircraft",
+      "colors": {
+        "body": "#8c949a"
+      }
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Detailed generic model from primitives (glazing, gear, rotors/propellers, national roundel); deliberately not a replica of a specific type. Any deck gun is generic and at rest.",
+    "simplifiedDetails": [
+      "type-specific shape",
+      "unit markings and serials",
+      "sensors and armament detail"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

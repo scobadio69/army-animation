@@ -1,0 +1,52 @@
+{
+  "channelName": "India Defence Stories",
+  "language": { "default": "hinglish", "allowed": ["hinglish", "hindi", "english"] },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect": "9:16",
+    "minSeconds": 60,
+    "maxSeconds": 100,
+    "revealMinSeconds": 5,
+    "revealMaxSeconds": 12,
+    "tailSeconds": 0.6
+  },
+  "cartesia": {
+    "baseUrl": "https://api.cartesia.ai",
+    "apiVersion": "2026-08-14",
+    "voiceId": "6303e5fb-a0a7-48f9-bb1a-dd42c216dc5d",
+    "modelId": "sonic-3",
+    "sampleRate": 44100,
+    "languageFor": { "hinglish": "hi", "hindi": "hi", "english": "en" },
+    "speed": 1.0,
+    "emotion": null,
+    "pronunciationDictId": null
+  },
+  "audio": { "targetLufs": -14, "truePeakDb": -1.5, "musicGainDb": -20, "duckDb": 10 },
+  "render": {
+    "defaultProfile": "preview",
+    "gl": "angle",
+    "profiles": {
+      "preview": { "scale": 0.5, "antialias": false, "outline": true, "concurrency": 2, "crf": 28, "particles": 0.5, "x264Preset": "veryfast" },
+      "final": { "scale": 1.0, "antialias": true, "outline": true, "concurrency": 2, "crf": 18, "particles": 1.0, "x264Preset": "medium" },
+      "low_memory": { "scale": 1.0, "antialias": false, "outline": false, "concurrency": 1, "crf": 20, "particles": 0.5, "x264Preset": "medium" },
+      "high_quality": { "scale": 1.0, "antialias": true, "outline": true, "concurrency": 4, "crf": 16, "particles": 1.0, "x264Preset": "slow", "note": "optional, for stronger machines; still no shadows/post-processing" }
+    }
+  },
+  "paths": {
+    "productions": "../productions",
+    "library": "library/assets",
+    "schemas": "../.agents/skills/india-defence-stories/resources/schemas",
+    "templates": "../.agents/skills/india-defence-stories/resources/templates",
+    "publicEpisodes": "public/ep",
+    "remotionTmp": ".remotion-tmp"
+  },
+  "env": {
+    "CARTESIA_API_KEY": "secret, required for narration (never commit)",
+    "CARTESIA_VOICE_ID": "optional override of cartesia.voiceId",
+    "CARTESIA_MODEL_ID": "optional override of cartesia.modelId",
+    "IDS_GL": "optional: angle | swiftshader | angle-egl | vulkan (Remotion --gl)",
+    "REMOTION_TMP": "optional: temp folder for Remotion bundles (defaults to studio/.remotion-tmp)"
+  }
+}

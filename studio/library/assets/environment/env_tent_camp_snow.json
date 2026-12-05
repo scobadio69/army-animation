@@ -1,0 +1,35 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "env_tent_camp_snow",
+  "assetType": "environment",
+  "displayName": "Tent camp in snow (generic)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "camp",
+    "tents",
+    "snow",
+    "high altitude",
+    "base camp",
+    "exterior"
+  ],
+  "renderer": {
+    "type": "proc-environment",
+    "params": {
+      "kind": "tent_camp_snow",
+      "seed": 7
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic snow camp; hero tent door at (0, -2.5) facing +z. Not a likeness of any real camp or unit.",
+    "reconstructionLabelRequired": true
+  }
+}

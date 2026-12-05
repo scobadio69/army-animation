@@ -1,0 +1,33 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "env_tent_interior",
+  "assetType": "environment",
+  "displayName": "Inside the tent (generic interior)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "interior",
+    "tent",
+    "camp",
+    "inside"
+  ],
+  "renderer": {
+    "type": "proc-environment",
+    "params": {
+      "kind": "tent_interior",
+      "seed": 7
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Inside of the SAME hero tent as env_tent_camp (doorway at (0, 3.5)): cots, folding table, a blank generic radio box, lantern. No maps, no readable data.",
+    "reconstructionLabelRequired": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "prp_flag_india",
+  "assetType": "prop",
+  "displayName": "National Flag of India on a pole",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "flag",
+    "tiranga",
+    "india"
+  ],
+  "renderer": {
+    "type": "proc-prop",
+    "params": {
+      "type": "flag_india",
+      "poleHeight": 5
+    }
+  },
+  "accuracy": {
+    "confidence": "high",
+    "notes": "Drawn from flagGeometry(): 2:3, equal saffron/white/green bands, navy 24-spoke chakra 3/4 of the white band height (unit-tested). Show respectfully: never on the ground, never torn, saffron on top.",
+    "reconstructionLabelRequired": false
+  }
+}

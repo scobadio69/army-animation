@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 860" width="780" height="860">
+  <!-- Original illustration of a FICTIONAL character for engine tests. Not a real person. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e58f4f"/><stop offset="0.65" stop-color="#ffd89a"/><stop offset="1" stop-color="#f5c890"/>
+    </linearGradient>
+  </defs>
+  <rect width="780" height="860" fill="url(#sky)"/>
+  <path d="M0 560 L120 400 L210 470 L330 330 L450 470 L560 380 L680 460 L780 410 L780 860 L0 860 Z" fill="#7d8ea3"/>
+  <path d="M330 330 L372 380 L350 375 L330 395 L305 372 L290 382 Z M560 380 L592 410 L566 405 L548 420 L536 400 Z" fill="#f7fafd"/>
+  <path d="M0 640 L150 560 L300 610 L420 540 L560 600 L700 560 L780 590 L780 860 L0 860 Z" fill="#e9f0f7"/>
+  <g stroke="#241726" stroke-width="10" stroke-linejoin="round">
+    <!-- shoulders / jacket -->
+    <path d="M150 860 C160 700 250 650 390 650 C530 650 620 700 630 860 Z" fill="#64714a"/>
+    <path d="M340 650 L390 740 L440 650" fill="#55603e"/>
+    <!-- neck + head -->
+    <path d="M350 600 L350 660 L430 660 L430 600 Z" fill="#c99067"/>
+    <path d="M390 300 C490 300 535 370 530 455 C525 560 470 625 390 625 C310 625 255 560 250 455 C245 370 290 300 390 300 Z" fill="#c99067"/>
+    <!-- field cap -->
+    <path d="M262 400 C270 330 320 290 390 290 C460 290 510 330 518 400 Z" fill="#5f6b45"/>
+    <path d="M250 405 C330 425 450 425 530 405 L540 425 C450 448 330 448 240 425 Z" fill="#4b5536"/>
+    <circle cx="390" cy="352" r="16" fill="#d8b24a" stroke-width="6"/>
+  </g>
+  <!-- face -->
+  <g fill="#241726">
+    <ellipse cx="345" cy="480" rx="9" ry="12"/><ellipse cx="435" cy="480" rx="9" ry="12"/>
+    <path d="M318 455 L370 450 L370 460 L318 466 Z"/><path d="M410 450 L462 455 L462 466 L410 460 Z"/>
+    <path d="M350 548 C370 540 410 540 430 548 C412 560 368 560 350 548 Z" fill="#2a201a"/>
+  </g>
+  <path d="M365 580 Q390 592 415 580" stroke="#241726" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- chest buttons -->
+  <g fill="#e0c060" stroke="#241726" stroke-width="4"><circle cx="390" cy="770" r="10"/><circle cx="390" cy="825" r="10"/></g>
+</svg>

@@ -1,0 +1,61 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_civilian_woman_saree",
+  "assetType": "character",
+  "displayName": "Civilian woman (saree)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "civilian",
+    "woman",
+    "saree"
+  ],
+  "realness": "generic",
+  "era": "generic",
+  "service": "civilian",
+  "role": "Civilian woman (saree)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#5a3b2a",
+        "rifle": false,
+        "jacket": "#d9a441",
+        "dress": "#d9a441",
+        "scarf": "#b3261e",
+        "pants": "#3b3f52",
+        "hat": "hair",
+        "hair": "#1e1714",
+        "skin": "#ecd0b6"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic everyday clothing, drawn respectfully; not a likeness of any real person.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

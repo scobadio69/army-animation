@@ -1,0 +1,68 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_army_soldier_beret",
+  "assetType": "character",
+  "displayName": "Army soldier (generic, beret)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "army",
+    "soldier",
+    "beret"
+  ],
+  "realness": "generic",
+  "era": "generic-modern",
+  "service": "army",
+  "role": "Army soldier (generic, beret)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#241726",
+        "rifle": true,
+        "jacket": "#5b6a43",
+        "pants": "#4d5a39",
+        "hat": "beret",
+        "hatColor": "#5b2a3a",
+        "belt": "#5b5a3e",
+        "waistBelt": "#4a4a32",
+        "pockets": true,
+        "camo": [
+          "#4b5a36",
+          "#6d7650",
+          "#3a4330",
+          "#7d7a58"
+        ],
+        "skin": "#f5c9a0"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic combat dress; carries a GENERIC rifle silhouette at rest (not any real make/model; never aimed or firing). No rank insignia or unit badges. Colours/camouflage approximate.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

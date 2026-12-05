@@ -1,0 +1,70 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_army_officer_generic",
+  "assetType": "character",
+  "displayName": "Army officer (generic, peaked cap)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "army",
+    "officer",
+    "uniform",
+    "peaked cap"
+  ],
+  "realness": "generic",
+  "era": "generic-modern",
+  "service": "army",
+  "role": "Army officer (generic, peaked cap)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#241726",
+        "rifle": false,
+        "jacket": "#5f6b45",
+        "pants": "#55603e",
+        "hat": "peakcap",
+        "hatBand": "#7a2430",
+        "buttons": "#e0c060",
+        "waistBelt": "#6b4f3a",
+        "pockets": true,
+        "epaulettes": "#4f5a3a",
+        "ribbons": [
+          "#b3261e",
+          "#f2c14e",
+          "#2f5f8f"
+        ],
+        "build": "stout",
+        "moustache": "#3a2a20"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic service dress; no rank insignia or unit badges; ribbons are generic colours, not real awards. Colours approximate.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

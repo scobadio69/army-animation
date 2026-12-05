@@ -1,0 +1,33 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "env_airfield",
+  "assetType": "environment",
+  "displayName": "Airfield (generic)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "airfield",
+    "airbase",
+    "runway",
+    "air force"
+  ],
+  "renderer": {
+    "type": "proc-environment",
+    "params": {
+      "kind": "airfield",
+      "seed": 7
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic procedural terrain; not a likeness of a specific real place.",
+    "reconstructionLabelRequired": true
+  }
+}

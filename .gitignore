@@ -1,0 +1,28 @@
+# dependencies + tool caches
+node_modules/
+.remotion/
+studio/.remotion-tmp/
+studio/public/ep/
+
+# secrets (the Cartesia key lives only in the environment)
+.env
+.env.*
+!.env.example
+
+# generated media and per-episode working files
+*.mp4
+*.wav
+*.premix.wav
+productions/episodes/*/voice/
+productions/episodes/*/renders/
+productions/episodes/*/qa/
+productions/episodes/*/delivery/
+productions/benchmarks/*.json
+# fictional engine-test copies (re-create with: node studio/cli/ids.mjs demo)
+productions/episodes/fixture-*/
+
+# not redistributed: third-party reference frames (visual study only)
+references/**/*.jpg
+references/**/*.png
+__pycache__/
+*.pyc

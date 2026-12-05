@@ -1,0 +1,692 @@
+{
+  "kind": "episode",
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "episodeId": "fixture-snowbound-village",
+  "title": "FICTIONAL TEST: The Snowbound Village",
+  "status": "storyboarded",
+  "language": "hinglish",
+  "focus": "person",
+  "approval": {
+    "batchId": "2026-12-05-fixture",
+    "pitchId": "P2026-12-05-1",
+    "approvedBy": "user",
+    "approvedAt": "2026-12-05T09:00:00.000Z",
+    "userSaid": "FIXTURE: simulated selection '1' for engine tests (not a real user message)"
+  },
+  "eventDate": {
+    "display": "Winter, 1990 (fictional)",
+    "start": "1990",
+    "precision": "year"
+  },
+  "research": {
+    "locked": true,
+    "summary": "FICTIONAL. A relief team led by an invented soldier reaches a snowbound village with medicine. Nothing here is real; it exists only to exercise the pipeline.",
+    "sources": [
+      {
+        "sourceId": "S01",
+        "title": "FICTIONAL TEST SOURCE: relief log",
+        "publisher": "Fixture Archive (not real)",
+        "url": "https://example.invalid/fixture/relief-log",
+        "publishedDate": "1991-02-01",
+        "accessedDate": "2026-12-05",
+        "sourceClass": "primary_record",
+        "fullyRead": true,
+        "excerpt": "Invented record used only to test claim mapping."
+      },
+      {
+        "sourceId": "S02",
+        "title": "FICTIONAL TEST SOURCE: village oral history",
+        "publisher": "Fixture Press (not real)",
+        "url": "https://example.invalid/fixture/oral-history",
+        "publishedDate": "2005-06-10",
+        "accessedDate": "2026-12-05",
+        "sourceClass": "book",
+        "fullyRead": true,
+        "excerpt": "Invented oral-history collection used to test anecdote framing."
+      },
+      {
+        "sourceId": "S03",
+        "title": "FICTIONAL TEST SOURCE: regional newspaper report",
+        "publisher": "Fixture Times (not real)",
+        "url": "https://example.invalid/fixture/news",
+        "publishedDate": "1991-01-20",
+        "accessedDate": "2026-12-05",
+        "sourceClass": "reputable_news",
+        "fullyRead": true,
+        "excerpt": "Invented contemporary report used to test two-source confirmation."
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "C01",
+        "text": "An avalanche closed the only road to a mountain village in winter.",
+        "status": "confirmed",
+        "sourceIds": [
+          "S01",
+          "S03"
+        ],
+        "central": true
+      },
+      {
+        "claimId": "C02",
+        "text": "The village had elderly residents and children and was running out of medicine.",
+        "status": "well_supported",
+        "sourceIds": [
+          "S01"
+        ]
+      },
+      {
+        "claimId": "C03",
+        "text": "A nearby army post organised a small relief team.",
+        "status": "confirmed",
+        "sourceIds": [
+          "S01",
+          "S03"
+        ],
+        "central": true
+      },
+      {
+        "claimId": "C04",
+        "text": "The team was led by a naik who knew the area well.",
+        "status": "well_supported",
+        "sourceIds": [
+          "S01"
+        ],
+        "central": true
+      },
+      {
+        "claimId": "C05",
+        "text": "The team walked roped together, carrying medicine, blankets and food.",
+        "status": "well_supported",
+        "sourceIds": [
+          "S01"
+        ]
+      },
+      {
+        "claimId": "C06",
+        "text": "The team reached the village after two days and treated the sick first.",
+        "status": "confirmed",
+        "sourceIds": [
+          "S01",
+          "S03"
+        ]
+      },
+      {
+        "claimId": "C07",
+        "text": "A helicopter later took the most urgent patients to hospital.",
+        "status": "single_source",
+        "sourceIds": [
+          "S03"
+        ]
+      },
+      {
+        "claimId": "C08",
+        "text": "Villagers remember the day like a festival.",
+        "status": "popular_anecdote",
+        "sourceIds": [
+          "S02"
+        ],
+        "note": "Only in the oral-history collection; narrate as what the story says."
+      }
+    ],
+    "excluded": [
+      {
+        "text": "Exact times of departure and arrival",
+        "reason": "Not needed; clock-time timelines are excluded by policy."
+      }
+    ],
+    "uncertainties": [
+      "Number of patients airlifted differs between the fictional sources; the script gives no number."
+    ]
+  },
+  "script": {
+    "lines": [
+      {
+        "lineId": "L01",
+        "text": "Ek gaon, chaaron taraf barf, aur bahar nikalne ka koi raasta nahi. Phir kya hua?",
+        "kind": "narration",
+        "claimIds": [
+          "C01"
+        ]
+      },
+      {
+        "lineId": "L02",
+        "text": "Yeh ek kaalpanik kahani hai, sirf hamare video engine ko test karne ke liye banayi gayi.",
+        "kind": "narration",
+        "claimIds": [],
+        "nonFactual": true
+      },
+      {
+        "lineId": "L03",
+        "text": "Kahani ke mutabik, sardiyon mein ek bade avalanche ne pahadi gaon ka rasta band kar diya.",
+        "kind": "narration",
+        "claimIds": [
+          "C01"
+        ]
+      },
+      {
+        "lineId": "L04",
+        "text": "Gaon mein kai bujurg aur bachche the, aur dawaiyan khatam hone lagi thi.",
+        "kind": "narration",
+        "claimIds": [
+          "C02"
+        ]
+      },
+      {
+        "lineId": "L05",
+        "text": "Paas ki ek army post ko khabar mili, aur ek chhoti relief team taiyaar ki gayi.",
+        "kind": "narration",
+        "claimIds": [
+          "C03"
+        ]
+      },
+      {
+        "lineId": "L06",
+        "text": "Team ko ek naik lead kar raha tha, jo is ilaake ke pahadon ko achhi tarah jaanta tha.",
+        "kind": "narration",
+        "claimIds": [
+          "C04"
+        ]
+      },
+      {
+        "lineId": "L07",
+        "text": "Barf gehri thi aur hawa tez, lekin team ne dheere dheere, rassi se bandhkar, safar jaari rakha.",
+        "kind": "narration",
+        "claimIds": [
+          "C05"
+        ]
+      },
+      {
+        "lineId": "L08",
+        "text": "Unke paas dawaiyan, kambal aur khaane ka saamaan tha, sab kuch peeth par.",
+        "kind": "narration",
+        "claimIds": [
+          "C05"
+        ]
+      },
+      {
+        "lineId": "L09",
+        "text": "Do din baad team gaon tak pahunch gayi, aur sabse pehle bimaar logon ko dawai di gayi.",
+        "kind": "narration",
+        "claimIds": [
+          "C06"
+        ]
+      },
+      {
+        "lineId": "L10",
+        "text": "Ek report ke mutabik, baad mein ek helicopter se zaroori mareezon ko neeche hospital le jaaya gaya.",
+        "kind": "narration",
+        "claimIds": [
+          "C07"
+        ],
+        "framing": "attributed"
+      },
+      {
+        "lineId": "L11",
+        "text": "Kehte hain, gaon wale aaj bhi us din ko ek tyohaar ki tarah yaad karte hain.",
+        "kind": "narration",
+        "claimIds": [
+          "C08"
+        ],
+        "framing": "anecdote"
+      },
+      {
+        "lineId": "L12",
+        "text": "Aur is kahani ke kendra mein the, Naik Veer Pratap, ek kaalpanik kirdaar, jo humne sirf test ke liye banaya.",
+        "kind": "reveal",
+        "claimIds": [
+          "C04"
+        ]
+      }
+    ],
+    "pronunciation": [
+      {
+        "term": "Naik",
+        "say": "Naa-ik",
+        "note": "rank, two syllables"
+      }
+    ]
+  },
+  "storyboard": {
+    "shots": [
+      {
+        "shotId": "SH01",
+        "lineIds": [
+          "L01",
+          "L02"
+        ],
+        "purpose": "hook: the cut-off village in snow",
+        "environment": "env_himalaya_snow",
+        "timeOfDay": "dawn",
+        "weather": "snow",
+        "camera": {
+          "move": "establish_glide",
+          "framing": "wide",
+          "side": 1
+        },
+        "actors": [
+          {
+            "assetId": "chr_civilian_man",
+            "x": -1.2,
+            "z": 0,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "nervous"
+          },
+          {
+            "assetId": "chr_civilian_woman",
+            "x": 0.6,
+            "z": -0.6,
+            "pose": "look",
+            "facing": "front",
+            "expr": "nervous"
+          }
+        ],
+        "props": [
+          {
+            "assetId": "prp_bell_tent",
+            "x": 3.2,
+            "z": -3,
+            "rotY": 0.4
+          },
+          {
+            "assetId": "prp_signpost",
+            "x": -3,
+            "z": -1.5
+          }
+        ],
+        "onScreenText": {
+          "text": "FICTIONAL TEST STORY",
+          "kind": "title"
+        },
+        "accuracyNote": "Fictional scene; generic terrain and people.",
+        "reconstruction": true
+      },
+      {
+        "shotId": "SH02",
+        "lineIds": [
+          "L03",
+          "L04"
+        ],
+        "purpose": "the problem: road closed, medicine running out",
+        "environment": "env_himalaya_snow",
+        "timeOfDay": "overcast",
+        "weather": "snow",
+        "camera": {
+          "move": "push_in",
+          "framing": "medium",
+          "focus": 1,
+          "side": -1
+        },
+        "actors": [
+          {
+            "assetId": "chr_civilian_man",
+            "x": -1,
+            "z": 0,
+            "pose": "sit",
+            "facing": "front",
+            "expr": "dazed"
+          },
+          {
+            "assetId": "chr_civilian_woman",
+            "x": 0.4,
+            "z": 0.2,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "nervous"
+          }
+        ],
+        "props": [
+          {
+            "assetId": "prp_bell_tent",
+            "x": 2.4,
+            "z": -2.5
+          }
+        ],
+        "onScreenText": {
+          "text": "A mountain village (fictional)",
+          "kind": "place"
+        },
+        "accuracyNote": "Fictional.",
+        "reconstruction": true
+      },
+      {
+        "shotId": "SH03",
+        "lineIds": [
+          "L05"
+        ],
+        "purpose": "the army post hears the news",
+        "environment": "env_command_room",
+        "timeOfDay": "day",
+        "camera": {
+          "move": "static_creep",
+          "framing": "medium",
+          "side": 1
+        },
+        "actors": [
+          {
+            "assetId": "chr_army_officer_generic",
+            "x": -0.9,
+            "z": -1.4,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "stern"
+          },
+          {
+            "assetId": "chr_army_soldier_fieldcap",
+            "x": 0.9,
+            "z": -1.2,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "neutral"
+          }
+        ],
+        "onScreenText": {
+          "text": "Winter, 1990 (fictional)",
+          "kind": "date"
+        },
+        "accuracyNote": "Generic room with blank screens.",
+        "reconstruction": true
+      },
+      {
+        "shotId": "SH04",
+        "lineIds": [
+          "L06"
+        ],
+        "purpose": "meet the leader",
+        "environment": "env_himalaya_snow",
+        "timeOfDay": "day",
+        "weather": "clear",
+        "camera": {
+          "move": "close_up",
+          "framing": "close",
+          "focus": 0,
+          "side": 1
+        },
+        "actors": [
+          {
+            "assetId": "chr_army_soldier_fieldcap",
+            "x": 0,
+            "z": 0,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "stern"
+          }
+        ],
+        "accuracyNote": "Fictional character, generic uniform.",
+        "reconstruction": true
+      },
+      {
+        "shotId": "SH05",
+        "lineIds": [
+          "L07",
+          "L08"
+        ],
+        "purpose": "the hard walk",
+        "environment": "env_himalaya_snow",
+        "timeOfDay": "overcast",
+        "weather": "snow",
+        "camera": {
+          "move": "lateral",
+          "framing": "wide",
+          "focus": [
+            -3,
+            0,
+            0
+          ],
+          "side": 1
+        },
+        "actors": [
+          {
+            "assetId": "chr_army_soldier_fieldcap",
+            "x": -4,
+            "z": 0,
+            "pose": "walk",
+            "facing": "right",
+            "walkTo": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "assetId": "chr_army_soldier_helmet",
+            "x": -5.4,
+            "z": 0.3,
+            "pose": "walk",
+            "facing": "right",
+            "walkTo": [
+              0.1,
+              0.3
+            ]
+          },
+          {
+            "assetId": "chr_army_soldier_patka",
+            "x": -6.8,
+            "z": 0.1,
+            "pose": "walk",
+            "facing": "right",
+            "walkTo": [
+              -1.3,
+              0.1
+            ]
+          },
+          {
+            "assetId": "chr_army_soldier_beret",
+            "x": -8.2,
+            "z": 0.4,
+            "pose": "walk",
+            "facing": "right",
+            "walkTo": [
+              -2.7,
+              0.4
+            ]
+          }
+        ],
+        "accuracyNote": "Fictional; no equipment detail.",
+        "reconstruction": true
+      },
+      {
+        "shotId": "SH06",
+        "lineIds": [
+          "L09"
+        ],
+        "purpose": "arrival and care",
+        "environment": "env_himalaya_snow",
+        "timeOfDay": "golden",
+        "weather": "clear",
+        "camera": {
+          "move": "crane_up",
+          "framing": "medium",
+          "side": -1
+        },
+        "actors": [
+          {
+            "assetId": "chr_army_soldier_fieldcap",
+            "x": -0.8,
+            "z": 0,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "relief"
+          },
+          {
+            "assetId": "chr_civilian_woman",
+            "x": 0.7,
+            "z": 0.1,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "relief_open"
+          },
+          {
+            "assetId": "chr_army_soldier_helmet",
+            "x": -2.1,
+            "z": -0.6,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "neutral"
+          }
+        ],
+        "props": [
+          {
+            "assetId": "prp_crates",
+            "x": 1.8,
+            "z": -1
+          },
+          {
+            "assetId": "prp_bell_tent",
+            "x": -3.5,
+            "z": -3
+          }
+        ],
+        "accuracyNote": "Fictional.",
+        "reconstruction": true
+      },
+      {
+        "shotId": "SH07",
+        "lineIds": [
+          "L10"
+        ],
+        "purpose": "airlift for the urgent cases",
+        "environment": "env_himalaya_snow",
+        "timeOfDay": "day",
+        "weather": "clear",
+        "camera": {
+          "move": "low_angle",
+          "framing": "wide",
+          "focus": [
+            0,
+            1.5,
+            -8
+          ],
+          "side": 1
+        },
+        "actors": [],
+        "vehicles": [
+          {
+            "assetId": "veh_helicopter",
+            "motion": "hover",
+            "from": [
+              0,
+              2.6,
+              -6
+            ]
+          }
+        ],
+        "accuracyNote": "Generic helicopter silhouette; not a specific type.",
+        "reconstruction": true
+      },
+      {
+        "shotId": "SH08",
+        "lineIds": [
+          "L11"
+        ],
+        "purpose": "how it is remembered",
+        "environment": "env_himalaya_snow",
+        "timeOfDay": "golden",
+        "weather": "clear",
+        "camera": {
+          "move": "orbit_lite",
+          "framing": "medium",
+          "side": 1
+        },
+        "actors": [
+          {
+            "assetId": "chr_civilian_man",
+            "x": -1.2,
+            "z": 0,
+            "pose": "wave",
+            "facing": "front",
+            "expr": "grin"
+          },
+          {
+            "assetId": "chr_civilian_woman",
+            "x": 0,
+            "z": 0.2,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "laugh"
+          },
+          {
+            "assetId": "chr_army_soldier_fieldcap",
+            "x": 1.2,
+            "z": 0,
+            "pose": "stand",
+            "facing": "front",
+            "expr": "grin"
+          }
+        ],
+        "props": [
+          {
+            "assetId": "prp_flag_india",
+            "x": 3,
+            "z": -2.5
+          }
+        ],
+        "accuracyNote": "Fictional; flag drawn to specification.",
+        "reconstruction": true
+      }
+    ]
+  },
+  "reveal": {
+    "mode": "person",
+    "lineId": "L12",
+    "name": "Naik Veer Pratap",
+    "designationAtTime": "Naik (fictional character)",
+    "idLine": "Invented for engine tests, not a real person",
+    "holdSeconds": 7,
+    "image": {
+      "file": "assets/reveal-illustration.svg",
+      "kind": "illustration",
+      "credit": "India Defence Stories studio (original SVG)",
+      "licence": "Original artwork, repository licence",
+      "aiGenerated": false
+    },
+    "backdropEnvironment": "env_memorial"
+  },
+  "credits": {
+    "slateLines": [
+      "Fictional test, no real sources",
+      "Story, people and place are invented",
+      "Engine test fixture for the India Defence Stories skill"
+    ],
+    "slateSeconds": 2.5,
+    "descriptionNote": "FICTIONAL TEST FIXTURE. This video tests the production pipeline. It is not history and must never be published."
+  },
+  "assets": [
+    {
+      "assetId": "env_himalaya_snow",
+      "role": "main environment",
+      "status": "library"
+    },
+    {
+      "assetId": "chr_army_soldier_fieldcap",
+      "role": "protagonist (fictional)",
+      "status": "library"
+    }
+  ],
+  "safetyReview": {
+    "noAttackTimeline": true,
+    "noWeaponDetail": true,
+    "noTacticalDetail": true,
+    "noFabricatedQuotes": true,
+    "noGraphicContent": true,
+    "reconstructionLabelled": true,
+    "publicFigureContextOk": true,
+    "noDehumanisingLanguage": true,
+    "mapsCompliant": true,
+    "musicAppropriate": true,
+    "reviewer": "fixture",
+    "reviewedAt": "2026-12-05T13:16:55.418Z",
+    "notes": "Fictional fixture; humanitarian rescue only.",
+    "scriptHash": "4c0056e182cb289c"
+  },
+  "blockers": [],
+  "history": [
+    {
+      "at": "2026-12-05T13:16:55.419Z",
+      "event": "safety_review",
+      "reviewer": "fixture",
+      "scriptHash": "4c0056e182cb289c"
+    }
+  ]
+}

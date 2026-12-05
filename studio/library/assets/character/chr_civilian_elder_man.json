@@ -1,0 +1,62 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_civilian_elder_man",
+  "assetType": "character",
+  "displayName": "Elderly civilian man",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "civilian",
+    "man",
+    "elder",
+    "villager"
+  ],
+  "realness": "generic",
+  "era": "generic",
+  "service": "civilian",
+  "role": "Elderly civilian man",
+  "ageRange": "60-80",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#5a3b2a",
+        "rifle": false,
+        "jacket": "#efe9da",
+        "tunic": "#efe9da",
+        "pants": "#e2dccb",
+        "hat": "hair",
+        "hair": "#cfc9bf",
+        "beard": "#d6d1c8",
+        "skin": "#c99067"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic everyday clothing, drawn respectfully; not a likeness of any real person.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

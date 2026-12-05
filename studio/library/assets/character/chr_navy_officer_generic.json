@@ -1,0 +1,66 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_navy_officer_generic",
+  "assetType": "character",
+  "displayName": "Navy officer (generic, whites)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "navy",
+    "officer",
+    "whites"
+  ],
+  "realness": "generic",
+  "era": "generic-modern",
+  "service": "navy",
+  "role": "Navy officer (generic, whites)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#f4f4f0",
+        "rifle": false,
+        "jacket": "#f1f1ec",
+        "pants": "#ecebe4",
+        "hat": "peakcap",
+        "hatColor": "#f4f4f0",
+        "hatBand": "#1d2a4a",
+        "buttons": "#e0c060",
+        "pockets": true,
+        "epaulettes": "#1d2a4a",
+        "ribbons": [
+          "#2f5f8f",
+          "#f2c14e"
+        ]
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic service dress; no rank insignia or unit badges; ribbons are generic colours, not real awards. Colours approximate.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

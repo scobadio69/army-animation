@@ -1,0 +1,41 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "veh_patrol_ship",
+  "assetType": "vehicle",
+  "displayName": "Ship (generic)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "ship",
+    "navy",
+    "sea",
+    "rescue"
+  ],
+  "service": "navy",
+  "renderer": {
+    "type": "proc-vehicle",
+    "params": {
+      "type": "patrol_ship",
+      "colors": {
+        "body": "#8d969c"
+      }
+    }
+  },
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Detailed generic model from primitives (glazing, gear, rotors/propellers, national roundel); deliberately not a replica of a specific type. Any deck gun is generic and at rest.",
+    "simplifiedDetails": [
+      "type-specific shape",
+      "unit markings and serials",
+      "sensors and armament detail"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

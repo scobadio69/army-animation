@@ -1,0 +1,61 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_iaf_pilot_generic",
+  "assetType": "character",
+  "displayName": "Air force pilot (generic flight suit)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "air force",
+    "iaf",
+    "pilot",
+    "flight suit"
+  ],
+  "realness": "generic",
+  "era": "generic-modern",
+  "service": "air_force",
+  "role": "Air force pilot (generic flight suit)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#241726",
+        "rifle": false,
+        "jacket": "#6f7d63",
+        "pants": "#66745b",
+        "hat": "flight_helmet",
+        "pockets": true,
+        "collar": "#5f6c55",
+        "waistBelt": "#4b5242"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic service dress; no rank insignia or unit badges; ribbons are generic colours, not real awards. Colours approximate.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

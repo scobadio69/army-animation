@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://india-defence-stories.local/schemas/asset.schema.json",
+  "title": "Reusable library asset (character, environment, vehicle, prop, image, audio)",
+  "type": "object",
+  "required": ["kind", "schemaVersion", "assetId", "assetType", "displayName", "version", "status", "renderer", "provenance", "accuracy"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "asset" },
+    "schemaVersion": { "const": "1.0" },
+    "assetId": { "type": "string", "pattern": "^(chr|env|veh|prp|img|aud)_[a-z0-9_]{2,60}$" },
+    "assetType": { "enum": ["character", "environment", "vehicle", "prop", "image", "audio"] },
+    "displayName": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["requested", "pending_review", "approved", "rejected", "archived"] },
+    "rejectionReason": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "realness": { "enum": ["real_person", "fictional", "anonymous_composite", "generic"], "description": "characters only" },
+    "realPerson": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "referenceSourceIds": { "type": "array", "items": { "type": "string" } },
+        "referenceUrls": { "type": "array", "items": { "type": "string" } },
+        "likenessConfidence": { "enum": ["high", "medium", "low", "non_identifying"] }
+      }
+    },
+    "era": { "type": "string", "description": "e.g. '1947-1950', '1971', '1999', '2000s', 'generic-modern'" },
+    "ageRange": { "type": "string" },
+    "service": { "enum": ["army", "navy", "air_force", "coast_guard", "intelligence", "police", "civilian", "multi", "none"] },
+    "role": { "type": "string" },
+    "renderer": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["toon-card", "proc-environment", "proc-vehicle", "proc-prop", "image-card", "audio-file"] },
+        "params": { "type": "object" },
+        "file": { "type": "string" }
+      }
+    },
+    "wardrobeVariants": { "type": "array", "items": { "type": "object", "required": ["variantId", "period", "params"], "additionalProperties": false, "properties": { "variantId": { "type": "string" }, "period": { "type": "string" }, "context": { "type": "string" }, "params": { "type": "object" }, "confidence": { "enum": ["high", "medium", "low", "illustrative"] }, "note": { "type": "string" } } } },
+    "views": { "type": "array", "items": { "type": "object", "required": ["view", "file"], "additionalProperties": false, "properties": { "view": { "enum": ["front", "three_quarter", "side", "back", "full_body", "close_up", "turntable"] }, "file": { "type": "string" } } } },
+    "allowedContexts": { "type": "array", "items": { "type": "string" } },
+    "disallowedContexts": { "type": "array", "items": { "type": "string" } },
+    "provenance": {
+      "type": "object",
+      "required": ["origin", "licence", "createdAt"],
+      "additionalProperties": false,
+      "properties": {
+        "origin": { "enum": ["original_code", "ai_generated", "archival", "licensed", "public_domain", "user_provided", "official_with_terms"] },
+        "licence": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "prompt": { "type": "string" },
+        "credit": { "type": "string" },
+        "editHistory": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "accuracy": {
+      "type": "object",
+      "required": ["confidence", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "confidence": { "enum": ["high", "medium", "low", "illustrative"] },
+        "notes": { "type": "string" },
+        "simplifiedDetails": { "type": "array", "items": { "type": "string" } },
+        "reconstructionLabelRequired": { "type": "boolean" }
+      }
+    },
+    "usedIn": { "type": "array", "items": { "type": "string" } }
+  }
+}

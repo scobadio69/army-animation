@@ -1,0 +1,93 @@
+{
+  "kind": "pitch-batch",
+  "schemaVersion": "1.0",
+  "batchId": "YYYY-MM-DD",
+  "createdAt": "YYYY-MM-DDT00:00:00.000Z",
+  "researcher": "antigravity",
+  "status": "draft",
+  "selectedPitchId": null,
+  "diversityNote": "Aim for one person-led story, one event/operation/rescue/institution story and one lesser-known story. If that is impossible, say why here.",
+  "pitches": [
+    {
+      "pitchId": "PYYYY-MM-DD-1",
+      "rank": 1,
+      "slot": "person",
+      "workingTitle": "",
+      "hook": "",
+      "storyType": "person",
+      "mainSubject": { "name": "", "kind": "person", "living": null },
+      "eventDate": { "display": "", "start": "", "precision": "year" },
+      "synopsis": "",
+      "whyInteresting": "",
+      "reelFit": "",
+      "claims": [
+        { "claimId": "C01", "text": "", "status": "unverified", "sourceIds": [], "central": true },
+        { "claimId": "C02", "text": "", "status": "unverified", "sourceIds": [] }
+      ],
+      "sources": [
+        { "sourceId": "S01", "title": "", "publisher": "", "url": "https://", "publishedDate": "unknown", "dateNote": "", "accessedDate": "YYYY-MM-DD", "sourceClass": "reputable_news", "fullyRead": false, "excerpt": "" }
+      ],
+      "confidence": "low",
+      "confidenceNote": "",
+      "disagreements": "",
+      "visualPotential": "",
+      "reveal": { "type": "person", "subject": "", "imageAvailability": "unknown", "note": "" },
+      "risks": { "legal": "", "ethical": "", "safety": "", "privacy": "", "copyright": "", "sensitivity": "" },
+      "rankScores": { "sourceQuality": 1, "narrative": 1, "audienceInterest": 1, "feasibility": 1 }
+    },
+    {
+      "pitchId": "PYYYY-MM-DD-2",
+      "rank": 2,
+      "slot": "event",
+      "workingTitle": "",
+      "hook": "",
+      "storyType": "event",
+      "mainSubject": { "name": "", "kind": "event" },
+      "eventDate": { "display": "", "start": "", "precision": "year" },
+      "synopsis": "",
+      "whyInteresting": "",
+      "reelFit": "",
+      "claims": [
+        { "claimId": "C01", "text": "", "status": "unverified", "sourceIds": [], "central": true },
+        { "claimId": "C02", "text": "", "status": "unverified", "sourceIds": [] }
+      ],
+      "sources": [
+        { "sourceId": "S01", "title": "", "publisher": "", "url": "https://", "publishedDate": "unknown", "dateNote": "", "accessedDate": "YYYY-MM-DD", "sourceClass": "reputable_news", "fullyRead": false, "excerpt": "" }
+      ],
+      "confidence": "low",
+      "confidenceNote": "",
+      "disagreements": "",
+      "visualPotential": "",
+      "reveal": { "type": "group", "subject": "", "imageAvailability": "unknown", "note": "" },
+      "risks": { "legal": "", "ethical": "", "safety": "", "privacy": "", "copyright": "", "sensitivity": "" },
+      "rankScores": { "sourceQuality": 1, "narrative": 1, "audienceInterest": 1, "feasibility": 1 }
+    },
+    {
+      "pitchId": "PYYYY-MM-DD-3",
+      "rank": 3,
+      "slot": "lesser_known",
+      "workingTitle": "",
+      "hook": "",
+      "storyType": "other",
+      "mainSubject": { "name": "", "kind": "person", "living": null },
+      "eventDate": { "display": "", "start": "", "precision": "year" },
+      "synopsis": "",
+      "whyInteresting": "",
+      "reelFit": "",
+      "claims": [
+        { "claimId": "C01", "text": "", "status": "unverified", "sourceIds": [], "central": true },
+        { "claimId": "C02", "text": "", "status": "unverified", "sourceIds": [] }
+      ],
+      "sources": [
+        { "sourceId": "S01", "title": "", "publisher": "", "url": "https://", "publishedDate": "unknown", "dateNote": "", "accessedDate": "YYYY-MM-DD", "sourceClass": "reputable_news", "fullyRead": false, "excerpt": "" }
+      ],
+      "confidence": "low",
+      "confidenceNote": "",
+      "disagreements": "",
+      "visualPotential": "",
+      "reveal": { "type": "person", "subject": "", "imageAvailability": "unknown", "note": "" },
+      "risks": { "legal": "", "ethical": "", "safety": "", "privacy": "", "copyright": "", "sensitivity": "" },
+      "rankScores": { "sourceQuality": 1, "narrative": 1, "audienceInterest": 1, "feasibility": 1 }
+    }
+  ]
+}

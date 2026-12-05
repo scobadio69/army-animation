@@ -1,0 +1,97 @@
+{
+  "kind": "pitch-batch",
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "batchId": "2026-12-05-fixture",
+  "createdAt": "2026-12-05T08:00:00.000Z",
+  "researcher": "fixture (fictional — not research)",
+  "status": "awaiting_selection",
+  "selectedPitchId": null,
+  "diversityNote": "FICTIONAL fixture: one person-led, one event, one lesser-known institution story — all invented for tests.",
+  "pitches": [
+    {
+      "pitchId": "P2026-12-05-1",
+      "rank": 1,
+      "slot": "person",
+      "workingTitle": "FICTIONAL TEST: The Snowbound Village",
+      "hook": "A village cut off by an avalanche, and one soldier who knew the way through the snow (fictional).",
+      "storyType": "rescue",
+      "mainSubject": { "name": "Naik Veer Pratap (fictional)", "kind": "person", "living": null },
+      "eventDate": { "display": "Winter, 1990 (fictional)", "start": "1990", "precision": "year" },
+      "synopsis": "This story is invented for engine tests. An avalanche closes the only road to a mountain village in winter. A small relief team from a nearby army post walks in with medicine, blankets and food. They reach the village after two days and treat the sick first. The episode ends by revealing the fictional team leader.",
+      "whyInteresting": "Exercises a person-led reveal, anecdote framing and a single-source claim in one short story.",
+      "reelFit": "Clear visual arc: snow, struggle, arrival, gratitude, reveal; humanitarian and non-violent.",
+      "claims": [
+        { "claimId": "C01", "text": "An avalanche closed the only road to a mountain village.", "status": "confirmed", "sourceIds": ["S01", "S02"], "central": true },
+        { "claimId": "C02", "text": "A relief team led by a naik reached the village after two days.", "status": "confirmed", "sourceIds": ["S01", "S02"], "central": true },
+        { "claimId": "C03", "text": "Villagers remember the day like a festival.", "status": "popular_anecdote", "sourceIds": ["S03"] }
+      ],
+      "sources": [
+        { "sourceId": "S01", "title": "FICTIONAL TEST SOURCE: relief log", "publisher": "Fixture Archive (not real)", "url": "https://example.invalid/fixture/relief-log", "publishedDate": "1991-02-01", "accessedDate": "2026-12-05", "sourceClass": "primary_record", "fullyRead": true, "excerpt": "Invented record used only to test claim mapping." },
+        { "sourceId": "S02", "title": "FICTIONAL TEST SOURCE: regional newspaper report", "publisher": "Fixture Times (not real)", "url": "https://example.invalid/fixture/news", "publishedDate": "1991-01-20", "accessedDate": "2026-12-05", "sourceClass": "reputable_news", "fullyRead": true, "excerpt": "Invented contemporary report." },
+        { "sourceId": "S03", "title": "FICTIONAL TEST SOURCE: village oral history", "publisher": "Fixture Press (not real)", "url": "https://example.invalid/fixture/oral-history", "publishedDate": "2005-06-10", "accessedDate": "2026-12-05", "sourceClass": "book", "fullyRead": true, "excerpt": "Invented oral-history collection." }
+      ],
+      "confidence": "high",
+      "confidenceNote": "Fictional fixture: 'high' only means the test data is internally consistent.",
+      "disagreements": "Fictional sources differ on the number of patients airlifted; the script avoids the number.",
+      "visualPotential": "Snow terrain, walking team, village arrival, helicopter, memorial-backdrop reveal.",
+      "reveal": { "type": "person", "subject": "Naik Veer Pratap (fictional)", "imageAvailability": "illustration_only", "note": "Original SVG illustration, disclosed as illustration." },
+      "risks": { "legal": "None — fictional.", "ethical": "Must be labelled fictional on screen.", "safety": "No combat or operational content.", "privacy": "No real people.", "copyright": "All original assets.", "sensitivity": "Low." },
+      "rankScores": { "sourceQuality": 5, "narrative": 4, "audienceInterest": 4, "feasibility": 5 }
+    },
+    {
+      "pitchId": "P2026-12-05-2",
+      "rank": 2,
+      "slot": "event",
+      "workingTitle": "FICTIONAL TEST: The Night Ferry Rescue",
+      "hook": "A storm, a stranded ferry, and a ship that turned back to help (fictional).",
+      "storyType": "naval",
+      "mainSubject": { "name": "Fictional ferry rescue", "kind": "event" },
+      "eventDate": { "display": "Monsoon, 1998 (fictional)", "start": "1998", "precision": "year" },
+      "synopsis": "This story is invented for engine tests. A passenger ferry loses power during a monsoon storm. A patrol ship nearby changes course to help. Its crew transfers passengers safely through the night. The episode ends on a group reveal of the fictional crew rather than one person.",
+      "whyInteresting": "Exercises an event-led story with a group reveal instead of a person reveal.",
+      "reelFit": "Sea, storm and rescue visuals with a calm, respectful ending.",
+      "claims": [
+        { "claimId": "C01", "text": "A ferry lost power in a storm.", "status": "confirmed", "sourceIds": ["S01", "S02"], "central": true },
+        { "claimId": "C02", "text": "A patrol ship rescued its passengers.", "status": "well_supported", "sourceIds": ["S01"], "central": true }
+      ],
+      "sources": [
+        { "sourceId": "S01", "title": "FICTIONAL TEST SOURCE: harbour log", "publisher": "Fixture Port Office (not real)", "url": "https://example.invalid/fixture/harbour-log", "publishedDate": "1998-08-02", "accessedDate": "2026-12-05", "sourceClass": "primary_record", "fullyRead": true, "excerpt": "Invented log entry." },
+        { "sourceId": "S02", "title": "FICTIONAL TEST SOURCE: coastal news", "publisher": "Fixture Coast News (not real)", "url": "https://example.invalid/fixture/coast-news", "publishedDate": "1998-07-30", "accessedDate": "2026-12-05", "sourceClass": "reputable_news", "fullyRead": true, "excerpt": "Invented news report." }
+      ],
+      "confidence": "medium",
+      "confidenceNote": "Fictional fixture with one claim resting on a single invented record.",
+      "visualPotential": "Coast environment, ship, rain weather, group reveal over the sea.",
+      "reveal": { "type": "group", "subject": "The fictional crew", "imageAvailability": "illustration_only" },
+      "risks": { "legal": "None — fictional.", "ethical": "Label as fictional.", "safety": "No operational content.", "privacy": "None.", "copyright": "Original assets.", "sensitivity": "Low." },
+      "rankScores": { "sourceQuality": 4, "narrative": 4, "audienceInterest": 4, "feasibility": 4 }
+    },
+    {
+      "pitchId": "P2026-12-05-3",
+      "rank": 3,
+      "slot": "lesser_known",
+      "workingTitle": "FICTIONAL TEST: The Mountain Weather Station",
+      "hook": "A tiny weather hut that warned a whole valley in time (fictional).",
+      "storyType": "institution",
+      "mainSubject": { "name": "Fictional weather station", "kind": "institution" },
+      "eventDate": { "display": "1975 (fictional)", "start": "1975", "precision": "year" },
+      "synopsis": "This story is invented for engine tests. A small high-altitude weather station records unusual snowfall. Its staff send warnings down the valley by radio. Roads are closed before a large avalanche, and no one is hurt. The episode ends with a place reveal of the fictional station.",
+      "whyInteresting": "Exercises a lesser-known institution story with a place reveal.",
+      "reelFit": "Simple, calm, visual: snow, a hut, a warning, a safe valley.",
+      "claims": [
+        { "claimId": "C01", "text": "The station warned the valley before an avalanche.", "status": "confirmed", "sourceIds": ["S01", "S02"], "central": true },
+        { "claimId": "C02", "text": "No one was hurt.", "status": "single_source", "sourceIds": ["S02"] }
+      ],
+      "sources": [
+        { "sourceId": "S01", "title": "FICTIONAL TEST SOURCE: station register", "publisher": "Fixture Met Office (not real)", "url": "https://example.invalid/fixture/register", "publishedDate": "1975-03-01", "accessedDate": "2026-12-05", "sourceClass": "primary_official", "fullyRead": true, "excerpt": "Invented register entry." },
+        { "sourceId": "S02", "title": "FICTIONAL TEST SOURCE: valley history", "publisher": "Fixture Books (not real)", "url": "https://example.invalid/fixture/valley-history", "publishedDate": "2010-01-01", "accessedDate": "2026-12-05", "sourceClass": "book", "fullyRead": true, "excerpt": "Invented local history." }
+      ],
+      "confidence": "medium",
+      "confidenceNote": "Fictional fixture; the casualty claim is single-source.",
+      "visualPotential": "Snow environment, hut prop, place reveal.",
+      "reveal": { "type": "place", "subject": "The fictional weather station", "imageAvailability": "illustration_only" },
+      "risks": { "legal": "None — fictional.", "ethical": "Label as fictional.", "safety": "None.", "privacy": "None.", "copyright": "Original assets.", "sensitivity": "Low." },
+      "rankScores": { "sourceQuality": 4, "narrative": 3, "audienceInterest": 3, "feasibility": 5 }
+    }
+  ]
+}

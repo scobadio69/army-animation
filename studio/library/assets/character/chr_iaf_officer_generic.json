@@ -1,0 +1,67 @@
+{
+  "kind": "asset",
+  "schemaVersion": "1.0",
+  "assetId": "chr_iaf_officer_generic",
+  "assetType": "character",
+  "displayName": "Air force officer (generic, blue-grey)",
+  "version": 1,
+  "status": "approved",
+  "provenance": {
+    "origin": "original_code",
+    "licence": "Repository code (same licence as this repo)",
+    "createdAt": "2026-12-05",
+    "credit": "India Defence Stories studio (procedural)"
+  },
+  "tags": [
+    "air force",
+    "iaf",
+    "officer"
+  ],
+  "realness": "generic",
+  "era": "generic-modern",
+  "service": "air_force",
+  "role": "Air force officer (generic, blue-grey)",
+  "ageRange": "25-45",
+  "renderer": {
+    "type": "toon-card",
+    "params": {
+      "outfit": {
+        "boots": "#241726",
+        "rifle": false,
+        "jacket": "#5a7090",
+        "pants": "#4f6584",
+        "hat": "peakcap",
+        "hatColor": "#4f6688",
+        "hatBand": "#1d2a4a",
+        "buttons": "#e0c060",
+        "pockets": true,
+        "epaulettes": "#3f5472",
+        "ribbons": [
+          "#2f5f8f",
+          "#b3261e"
+        ],
+        "skin": "#f5c9a0"
+      },
+      "heightM": 1.75,
+      "expr": "neutral"
+    }
+  },
+  "allowedContexts": [
+    "background",
+    "group",
+    "illustrative reconstruction"
+  ],
+  "disallowedContexts": [
+    "as a likeness of a named real person"
+  ],
+  "accuracy": {
+    "confidence": "illustrative",
+    "notes": "Generic service dress; no rank insignia or unit badges; ribbons are generic colours, not real awards. Colours approximate.",
+    "simplifiedDetails": [
+      "insignia",
+      "medals",
+      "regimental distinctions"
+    ],
+    "reconstructionLabelRequired": true
+  }
+}

@@ -1,0 +1,963 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://india-defence-stories.local/schemas/episode.schema.json",
+  "title": "Episode manifest: the single source of truth for one approved story",
+  "type": "object",
+  "required": [
+    "kind",
+    "schemaVersion",
+    "episodeId",
+    "title",
+    "status",
+    "language",
+    "focus",
+    "approval",
+    "research",
+    "script",
+    "storyboard",
+    "reveal",
+    "credits",
+    "assets",
+    "blockers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "episode"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "fixture": {
+      "type": "boolean",
+      "description": "true ONLY for fictional engine-test fixtures"
+    },
+    "episodeId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4
+    },
+    "status": {
+      "enum": [
+        "approved",
+        "researched",
+        "scripted",
+        "storyboarded",
+        "assets_ready",
+        "voiced",
+        "timed",
+        "preview_rendered",
+        "qa_passed",
+        "final_rendered",
+        "delivered",
+        "blocked",
+        "cancelled"
+      ]
+    },
+    "language": {
+      "enum": [
+        "hinglish",
+        "hindi",
+        "english"
+      ]
+    },
+    "focus": {
+      "enum": [
+        "person",
+        "event",
+        "group"
+      ],
+      "description": "person → mandatory person reveal; event/group → group/place/platform/memorial reveal"
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "batchId",
+        "pitchId",
+        "approvedBy",
+        "approvedAt",
+        "userSaid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "batchId": {
+          "type": "string"
+        },
+        "pitchId": {
+          "type": "string"
+        },
+        "approvedBy": {
+          "const": "user"
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "userSaid": {
+          "type": "string",
+          "minLength": 1,
+          "description": "verbatim user selection message"
+        }
+      }
+    },
+    "eventDate": {
+      "$ref": "common.schema.json#/$defs/eventDate"
+    },
+    "research": {
+      "type": "object",
+      "required": [
+        "sources",
+        "claims",
+        "excluded",
+        "uncertainties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "locked": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/source"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "script": {
+      "type": "object",
+      "required": [
+        "lines",
+        "pronunciation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "pronunciation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "term",
+              "say"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "say": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "wordsPerSecond": {
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 4
+        }
+      }
+    },
+    "storyboard": {
+      "type": "object",
+      "required": [
+        "shots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shot"
+          }
+        }
+      }
+    },
+    "reveal": {
+      "$ref": "#/$defs/episodeReveal"
+    },
+    "voice": {
+      "$ref": "#/$defs/voice"
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "show": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "credits": {
+      "type": "object",
+      "required": [
+        "slateLines",
+        "descriptionNote"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slateLines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "slateSeconds": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 5,
+          "default": 2.5
+        },
+        "descriptionNote": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "assetId",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "library",
+              "requested",
+              "pending_review",
+              "approved",
+              "rejected",
+              "substituted"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "duckDb": {
+          "type": "number"
+        }
+      }
+    },
+    "safetyReview": {
+      "$ref": "#/$defs/safetyReview"
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "stage",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "needs": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "object",
+      "required": [
+        "lineId",
+        "text",
+        "kind",
+        "claimIds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lineId": {
+          "type": "string",
+          "pattern": "^L\\d{2,3}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "kind": {
+          "enum": [
+            "narration",
+            "quote",
+            "reveal"
+          ]
+        },
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^C\\d{2,3}$"
+          }
+        },
+        "nonFactual": {
+          "type": "boolean",
+          "description": "true for pure transitions/rhetorical lines that state no fact"
+        },
+        "framing": {
+          "enum": [
+            "attributed",
+            "disputed",
+            "anecdote"
+          ]
+        },
+        "quoteSourceId": {
+          "type": "string",
+          "pattern": "^S\\d{2,3}$"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "shotId",
+        "lineIds",
+        "purpose",
+        "environment",
+        "timeOfDay",
+        "camera",
+        "actors",
+        "accuracyNote",
+        "reconstruction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shotId": {
+          "type": "string",
+          "pattern": "^SH\\d{2,3}$"
+        },
+        "lineIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string",
+          "pattern": "^env_"
+        },
+        "timeOfDay": {
+          "enum": [
+            "day",
+            "dawn",
+            "golden",
+            "overcast",
+            "night"
+          ]
+        },
+        "weather": {
+          "enum": [
+            "clear",
+            "snow",
+            "rain",
+            "mist",
+            "dust"
+          ]
+        },
+        "transition": {
+          "enum": [
+            "dip",
+            "cut",
+            "doorway"
+          ],
+          "description": "how this shot is cut in (default dip). Use doorway when the story moves inside <-> outside (a tent or a door) with a character walking through it."
+        },
+        "camera": {
+          "type": "object",
+          "required": [
+            "move"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "move": {
+              "enum": [
+                "establish_glide",
+                "push_in",
+                "lateral",
+                "crane_up",
+                "static_creep",
+                "orbit_lite",
+                "low_angle",
+                "close_up",
+                "aerial",
+                "follow",
+                "follow_behind",
+                "lead"
+              ],
+              "description": "follow / follow_behind / lead track a walking actor: focus must be that actor's index and the actor needs walkTo. follow: side +1 = walker moves screen-right, -1 = screen-left (keep the same side across consecutive shots). follow_behind: from behind, walker walks away (into a door/tent). lead: camera backs away in front, walker comes toward the camera (out of a door/tent)."
+            },
+            "framing": {
+              "enum": [
+                "wide",
+                "medium",
+                "close"
+              ]
+            },
+            "focus": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "$ref": "#/$defs/vec3"
+                }
+              ],
+              "description": "actor index or world point the camera frames"
+            },
+            "side": {
+              "enum": [
+                -1,
+                1
+              ]
+            }
+          }
+        },
+        "actors": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "required": [
+              "assetId"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "pattern": "^chr_"
+              },
+              "x": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "pose": {
+                "enum": [
+                  "stand",
+                  "walk",
+                  "march",
+                  "sit",
+                  "wave",
+                  "look"
+                ]
+              },
+              "facing": {
+                "enum": [
+                  "left",
+                  "right",
+                  "front"
+                ]
+              },
+              "expr": {
+                "type": "string"
+              },
+              "walkTo": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        "vehicles": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "assetId",
+              "motion",
+              "from"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "pattern": "^veh_"
+              },
+              "motion": {
+                "enum": [
+                  "flyby",
+                  "taxi",
+                  "hover",
+                  "sail",
+                  "drive",
+                  "parked"
+                ]
+              },
+              "from": {
+                "$ref": "#/$defs/vec3"
+              },
+              "to": {
+                "$ref": "#/$defs/vec3"
+              }
+            }
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "assetId",
+              "x",
+              "z"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "pattern": "^prp_"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "scale": {
+                "type": "number"
+              },
+              "rotY": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "onScreenText": {
+          "type": "object",
+          "required": [
+            "text",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "kind": {
+              "enum": [
+                "place",
+                "date",
+                "title",
+                "label"
+              ]
+            }
+          }
+        },
+        "audioCue": {
+          "type": "string"
+        },
+        "minSeconds": {
+          "type": "number",
+          "minimum": 1
+        },
+        "accuracyNote": {
+          "type": "string",
+          "minLength": 5
+        },
+        "reconstruction": {
+          "type": "boolean"
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "crowd": {
+          "type": "object",
+          "required": [
+            "pool",
+            "count",
+            "area",
+            "context"
+          ],
+          "additionalProperties": false,
+          "description": "many background people as instanced billboards",
+          "properties": {
+            "pool": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "string",
+                "pattern": "^chr_"
+              }
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 400
+            },
+            "area": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "[x0, z0, x1, z1] in metres"
+            },
+            "pose": {
+              "enum": [
+                "stand",
+                "walk",
+                "wave",
+                "look"
+              ]
+            },
+            "heading": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "walk direction [dx, dz]"
+            },
+            "speed": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "context": {
+              "enum": [
+                "parade",
+                "celebration",
+                "gathering",
+                "audience",
+                "evacuation",
+                "refugees",
+                "mourning",
+                "unrest_distant"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "episodeReveal": {
+      "type": "object",
+      "required": [
+        "mode",
+        "lineId",
+        "name",
+        "idLine"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "person",
+            "group",
+            "unit",
+            "institution",
+            "place",
+            "platform",
+            "memorial"
+          ]
+        },
+        "lineId": {
+          "type": "string",
+          "description": "narration line in which the name/subject is revealed; the card starts with it"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "designationAtTime": {
+          "type": "string",
+          "description": "rank/role at the time of the story (person mode required)"
+        },
+        "idLine": {
+          "type": "string",
+          "maxLength": 90
+        },
+        "holdSeconds": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 12,
+          "default": 7
+        },
+        "image": {
+          "type": "object",
+          "required": [
+            "file",
+            "kind",
+            "credit",
+            "licence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "photograph",
+                "illustration"
+              ]
+            },
+            "sourceUrl": {
+              "type": "string"
+            },
+            "credit": {
+              "type": "string",
+              "minLength": 2
+            },
+            "licence": {
+              "type": "string",
+              "minLength": 2
+            },
+            "aiGenerated": {
+              "type": "boolean"
+            }
+          }
+        },
+        "backdropEnvironment": {
+          "type": "string",
+          "pattern": "^env_"
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "cartesia",
+            "demo_placeholder"
+          ]
+        },
+        "voiceId": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "audioFile": {
+          "type": "string"
+        },
+        "mixFile": {
+          "type": "string"
+        },
+        "timestampsFile": {
+          "type": "string"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "textHash": {
+          "type": "string"
+        },
+        "timingSource": {
+          "enum": [
+            "cartesia_word_timestamps",
+            "estimated"
+          ]
+        },
+        "generatedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "safetyReview": {
+      "type": "object",
+      "required": [
+        "noAttackTimeline",
+        "noWeaponDetail",
+        "noTacticalDetail",
+        "noFabricatedQuotes",
+        "noGraphicContent",
+        "reconstructionLabelled",
+        "publicFigureContextOk",
+        "noDehumanisingLanguage",
+        "mapsCompliant",
+        "musicAppropriate",
+        "reviewer",
+        "reviewedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "noAttackTimeline": {
+          "type": "boolean"
+        },
+        "noWeaponDetail": {
+          "type": "boolean"
+        },
+        "noTacticalDetail": {
+          "type": "boolean"
+        },
+        "noFabricatedQuotes": {
+          "type": "boolean"
+        },
+        "noGraphicContent": {
+          "type": "boolean"
+        },
+        "reconstructionLabelled": {
+          "type": "boolean"
+        },
+        "publicFigureContextOk": {
+          "type": "boolean"
+        },
+        "noDehumanisingLanguage": {
+          "type": "boolean"
+        },
+        "mapsCompliant": {
+          "type": "boolean"
+        },
+        "musicAppropriate": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewedAt": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "scriptHash": {
+          "type": "string",
+          "description": "hash of the script the review applies to (set by ids)"
+        }
+      }
+    }
+  }
+}
