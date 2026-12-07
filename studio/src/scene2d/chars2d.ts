@@ -1,20 +1,12 @@
-// Enhanced 2D character card renderer for scene2d: adds blinking, fire-directional key lighting,
-// and warm firelight face bounce while preserving the toon cast's silhouettes and expression set.
+// Legacy 2D character card helper kept for compatibility; delegates blink timing to rig2d.ts.
 import { Pen, bodyFront, bodySide, type Expr, type Outfit } from "../engine/toon";
 import { PHASES, type CardFacing, type CardPose } from "../engine/cards";
+import { blinkAt, blinkIntervalSec } from "./rig2d";
+
+export { blinkAt, blinkIntervalSec };
 
 const urlCache = new Map<string, string>();
 const DEF_LIGHT = (-120 * Math.PI) / 180;
-
-/** Deterministic occasional blink (0 = open, 0.5 = half-lid, 1 = closed) over a ~3.1-4.2 s cycle. */
-export const blinkAt = (tSec: number, seed: number): 0 | 0.5 | 1 => {
-  const period = 3.15 + ((Math.abs(seed) % 7) * 0.17);
-  const offset = ((Math.abs(seed) * 0.6180339) % 1) * period;
-  const ph = (((tSec + offset) % period) + period) % period;
-  if (ph >= 0.04 && ph <= 0.12) return 1;
-  if ((ph >= 0.01 && ph < 0.04) || (ph > 0.12 && ph <= 0.155)) return 0.5;
-  return 0;
-};
 
 export type CharCardOpts = {
   outfit: Outfit;
@@ -24,7 +16,7 @@ export type CharCardOpts = {
   expr: Expr;
   seed: number;
   res: number;
-  blink?: 0 | 0.5 | 1;
+  blink?: number;
   /** Canvas angle (radians) from which primary light strikes the character; defaults to upper-left. */
   light?: number;
   /** Warm firelight bounce strength [0, 1] on the face & front body when near/looking at a fire. */
