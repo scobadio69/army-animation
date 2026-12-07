@@ -1,8 +1,6 @@
 // Pure deterministic math for 2D effects: multi-tongue fire (>=5 tongues, >=12 embers),
-// volumetric smoke, flag wave, cloth/hair sway, and ambient floating dust motes.
-// Pure .ts module (no JSX) so both TSX components and Node tests import it directly.
-import { flagGeometry, FLAG_COLORS } from "../engine/flag";
-import { mix } from "../engine/toon";
+// volumetric smoke, cloth/hair sway, and ambient floating dust motes.
+// Pure .ts module (zero runtime imports) so both TSX components and Node tests import it directly.
 
 export const INK_2D = "#141018";
 
@@ -10,67 +8,19 @@ const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x
 const fract = (x: number) => x - Math.floor(x);
 export const hash01 = (seed: number, k: number) => fract(Math.sin(seed * 127.1 + k * 311.7) * 43758.5453);
 
-// ---------------------------------------------------------------- cloth / flag / hair sway
+const mix = (a: string, b: string, t: number): string => {
+  const A = parseInt(a.slice(1), 16);
+  const B = parseInt(b.slice(1), 16);
+  const ch = (s: number) => Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t).toString(16).padStart(2, "0");
+  return `#${ch(16)}${ch(8)}${ch(0)}`;
+};
+
+// ---------------------------------------------------------------- cloth / hair sway
 export const clothFlutter = (t: number, seed = 1, amp = 1): number =>
   amp * (0.65 * Math.sin(t * 3.4 + seed * 1.7) + 0.35 * Math.sin(t * 6.1 + seed * 3.3));
 
 export const hairSway = (t: number, seed = 1, amp = 1): number =>
   amp * (0.7 * Math.sin(t * 2.5 + seed * 2.1) + 0.3 * Math.cos(t * 4.4 + seed * 0.9));
-
-/**
- * Compute waving polygon strips for the National Flag of India (respecting 2:3 ratio, saffron on top,
- * white middle, green bottom, and 24-spoke Ashoka Chakra 3/4 of the white band height).
- */
-export const flagWave = (w: number, h: number, t: number, wind = 1, segments = 14) => {
-  const amp = h * 0.095 * clamp(Math.abs(wind), 0.35, 1.8);
-  const dyAt = (xNorm: number) =>
-    amp * xNorm * (Math.sin(xNorm * 5.2 - t * 5.6) + 0.35 * Math.sin(xNorm * 9.5 - t * 8.4));
-  const f = flagGeometry(h);
-  const scaleX = w / f.width;
-  const bandPaths = f.bands.map((b) => {
-    const topPts: string[] = [];
-    const botPts: string[] = [];
-    for (let i = 0; i <= segments; i++) {
-      const xn = i / segments;
-      const x = xn * w;
-      const dy = dyAt(xn);
-      topPts.push(`${x.toFixed(1)},${(b.y + dy).toFixed(1)}`);
-      botPts.unshift(`${x.toFixed(1)},${(b.y + b.h + dy).toFixed(1)}`);
-    }
-    return { color: b.color, d: `M${topPts.join(" L")} L${botPts.join(" L")} Z` };
-  });
-  const outlinePtsTop: string[] = [];
-  const outlinePtsBot: string[] = [];
-  for (let i = 0; i <= segments; i++) {
-    const xn = i / segments;
-    const x = xn * w;
-    const dy = dyAt(xn);
-    outlinePtsTop.push(`${x.toFixed(1)},${dy.toFixed(1)}`);
-    outlinePtsBot.unshift(`${x.toFixed(1)},${(h + dy).toFixed(1)}`);
-  }
-  const outlineD = `M${outlinePtsTop.join(" L")} L${outlinePtsBot.join(" L")} Z`;
-  const chakraShiftY = dyAt(0.5);
-  const chakraTiltDeg = ((dyAt(0.58) - dyAt(0.42)) / (0.16 * w)) * (180 / Math.PI) * 0.65;
-  return {
-    bandPaths,
-    outlineD,
-    chakra: {
-      cx: f.chakra.cx * scaleX,
-      cy: f.chakra.cy + chakraShiftY,
-      r: f.chakra.r,
-      rimWidth: f.chakra.rimWidth,
-      hubR: f.chakra.hubR,
-      spokes: f.chakra.spokes.map((s) => ({
-        x1: s.x1 * scaleX,
-        y1: s.y1 + chakraShiftY,
-        x2: s.x2 * scaleX,
-        y2: s.y2 + chakraShiftY,
-      })),
-      tiltDeg: chakraTiltDeg,
-    },
-    flagColors: FLAG_COLORS,
-  };
-};
 
 // ---------------------------------------------------------------- detailed 2D fire
 export type TongueLayer = {

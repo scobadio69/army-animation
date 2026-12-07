@@ -87,7 +87,8 @@ export const World2D: React.FC<World2DProps> = ({ shot, tSec, u, profile }) => {
   const liveCamTransform = `translate(${driftX.toFixed(2)}, ${driftY.toFixed(2)}) ${cam.transform}`;
 
   const fires = collectFireSources(shot);
-  const contactSet = collectShotContactShadows(shot, u, tSec);
+  const camOps = { ppm: STAGE.ppm, actorPos2D, computeCamera2D, projectPoint };
+  const contactSet = collectShotContactShadows(shot, u, tSec, camOps);
 
   const rimDefs: RimDef[] = [];
   const registerRim = (key: string, fl: FireLightHit | null): string | undefined => {
@@ -95,8 +96,8 @@ export const World2D: React.FC<World2DProps> = ({ shot, tSec, u, profile }) => {
     const id = `rim_${key}`;
     rimDefs.push({
       id,
-      dx: -fl.nx * 7.5,
-      dy: -fl.ny * 5.0,
+      dx: -fl.nx * 4.5,
+      dy: -fl.ny * 2.5,
       intensity: fl.intensity,
     });
     return `url(#${id})`;
@@ -138,7 +139,7 @@ export const World2D: React.FC<World2DProps> = ({ shot, tSec, u, profile }) => {
       isFireSource: d.isFireSource,
       render: () => {
         const depth = cam.zRef - d.z;
-        const fl = d.isFireSource ? null : evaluateFireLight(0, 0.8, d.z, fires, cam, tSec);
+        const fl = d.isFireSource ? null : evaluateFireLight(0, 0.8, d.z, fires, cam, tSec, projectPoint);
         const rimF = registerRim(`env_${d.key}`, fl);
         const atmoF = rimF ? undefined : atmoBucketFilter(depth, d.isFireSource);
         return <g filter={rimF ?? atmoF}>{d.render(cam)}</g>;
@@ -159,7 +160,7 @@ export const World2D: React.FC<World2DProps> = ({ shot, tSec, u, profile }) => {
         if (!p.visible) return null;
         const sc = pr.scale ?? 1;
         const s = p.scale * sc;
-        const fl = isFire ? null : evaluateFireLight(pr.x, (pr.y ?? 0) + 0.4, pr.z, fires, cam, tSec);
+        const fl = isFire ? null : evaluateFireLight(pr.x, (pr.y ?? 0) + 0.4, pr.z, fires, cam, tSec, projectPoint);
         const rimF = registerRim(`pr_${i}`, fl);
         const atmoF = rimF ? undefined : atmoBucketFilter(p.depth, isFire);
         return (
@@ -200,7 +201,7 @@ export const World2D: React.FC<World2DProps> = ({ shot, tSec, u, profile }) => {
         const p = projectPoint(pos[0], pos[1], pos[2], cam);
         if (!p.visible) return null;
         const s = p.scale * (v.scale ?? 1);
-        const fl = evaluateFireLight(pos[0], pos[1] + 1.0, pos[2], fires, cam, tSec);
+        const fl = evaluateFireLight(pos[0], pos[1] + 1.0, pos[2], fires, cam, tSec, projectPoint);
         const rimF = registerRim(`vh_${i}`, fl);
         const atmoF = rimF ? undefined : atmoBucketFilter(p.depth, false);
         return (
@@ -250,7 +251,7 @@ export const World2D: React.FC<World2DProps> = ({ shot, tSec, u, profile }) => {
           rigToScreen,
         });
 
-        const fl = evaluateFireLight(x, 1.0, z, fires, cam, tSec);
+        const fl = evaluateFireLight(x, 1.0, z, fires, cam, tSec, projectPoint);
         const rimF = registerRim(`act_${i}`, fl);
         const atmoF = rimF ? undefined : atmoBucketFilter(p.depth, false);
 
@@ -574,16 +575,16 @@ export const World2D: React.FC<World2DProps> = ({ shot, tSec, u, profile }) => {
           <filter key={rm.id} id={rm.id} x="-12%" y="-12%" width="124%" height="124%">
             <feOffset in="SourceAlpha" dx={rm.dx.toFixed(1)} dy={rm.dy.toFixed(1)} result="sh1" />
             <feComposite in="SourceAlpha" in2="sh1" operator="out" result="rim1" />
-            <feGaussianBlur in="rim1" stdDeviation="1.8" result="rim1Blur" />
+            <feGaussianBlur in="rim1" stdDeviation="0.9" result="rim1Blur" />
             <feComposite in="rim1Blur" in2="SourceAlpha" operator="in" result="rim1Clip" />
-            <feFlood floodColor="#ff942e" floodOpacity={(0.88 * rm.intensity).toFixed(2)} result="c1" />
+            <feFlood floodColor="#ff9c36" floodOpacity={(0.92 * rm.intensity).toFixed(2)} result="c1" />
             <feComposite in="c1" in2="rim1Clip" operator="in" result="warmEdge" />
 
-            <feOffset in="SourceAlpha" dx={(rm.dx * 2.4).toFixed(1)} dy={(rm.dy * 2.2).toFixed(1)} result="sh2" />
+            <feOffset in="SourceAlpha" dx={(rm.dx * 1.9).toFixed(1)} dy={(rm.dy * 1.8).toFixed(1)} result="sh2" />
             <feComposite in="SourceAlpha" in2="sh2" operator="out" result="rim2" />
-            <feGaussianBlur in="rim2" stdDeviation="3.5" result="rim2Blur" />
+            <feGaussianBlur in="rim2" stdDeviation="1.8" result="rim2Blur" />
             <feComposite in="rim2Blur" in2="SourceAlpha" operator="in" result="rim2Clip" />
-            <feFlood floodColor="#ff6618" floodOpacity={(0.34 * rm.intensity).toFixed(2)} result="c2" />
+            <feFlood floodColor="#ff681c" floodOpacity={(0.26 * rm.intensity).toFixed(2)} result="c2" />
             <feComposite in="c2" in2="rim2Clip" operator="in" result="warmBounce" />
 
             <feMerge>

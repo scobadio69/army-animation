@@ -931,6 +931,8 @@ export const envStageDrawables = (
       footprintM: fp,
       heightM,
       cam,
+      projectPoint,
+      ppm: STAGE.ppm,
       waterSurface: water,
     });
 

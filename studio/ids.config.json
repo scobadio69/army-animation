@@ -25,6 +25,7 @@
   },
   "audio": { "targetLufs": -14, "truePeakDb": -1.5, "musicGainDb": -20, "duckDb": 10 },
   "render": {
+    "renderer": "2d",
     "defaultProfile": "preview",
     "gl": "vulkan",
     "profiles": {
@@ -47,6 +48,7 @@
     "CARTESIA_VOICE_ID": "optional override of cartesia.voiceId",
     "CARTESIA_MODEL_ID": "optional override of cartesia.modelId",
     "IDS_GL": "optional: angle | swiftshader | angle-egl | vulkan (Remotion --gl)",
+    "IDS_RENDERER": "optional: 2d | 3d (overrides render.renderer)",
     "REMOTION_TMP": "optional: temp folder for Remotion bundles (defaults to studio/.remotion-tmp)"
   }
 }

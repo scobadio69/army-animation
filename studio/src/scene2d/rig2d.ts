@@ -3,7 +3,14 @@
 // weight shift, blink (2.5-5 s), all 6 poses, all 14 Expr facial configs, and 8 / 3 / 1.5 px outline weight hierarchy.
 // Pure .ts module (no JSX) so both TSX components and Node tests inspect rig metrics directly.
 import type { ActorPlan } from "../plan";
-import { mix, shade, type Build, type Expr, type Outfit } from "../engine/toon";
+import type { Build, Expr, Outfit } from "../engine/toon";
+
+const mix = (a: string, b: string, t: number): string => {
+  const A = parseInt(a.slice(1), 16);
+  const B = parseInt(b.slice(1), 16);
+  const ch = (s: number) => Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t).toString(16).padStart(2, "0");
+  return `#${ch(16)}${ch(8)}${ch(0)}`;
+};
 
 export type P2 = [number, number];
 export type RigPoseName = ActorPlan["pose"];
@@ -467,7 +474,7 @@ export const computeActorRig = (opts: ComputeRigOpts): ActorRig => {
 
   const soleY = 975;
   const ankGroundY = soleY - 24;
-  const standingLegH = dim.thighLen + dim.shinLen - 14;
+  const standingLegH = dim.thighLen + dim.shinLen - 2;
 
   // Walk cycle or idle pose kinematics
   const walkFreq = pose === "march" ? 1.12 : 0.98;
@@ -646,7 +653,7 @@ export const computeActorRig = (opts: ComputeRigOpts): ActorRig => {
   const tHipL = ptAt(0.02, -hpW);
   const tHipR = ptAt(0.02, hpW);
 
-  const headOff = rotVec(0, -(dim.headRy + 18), torsoLeanDeg * 0.5 + headTiltDeg);
+  const headOff = rotVec(0, -(dim.headRy + 10), torsoLeanDeg * 0.5 + headTiltDeg);
   const headCenter: P2 = [neckBase[0] + headOff[0] + (sideView ? 4 : 0), neckBase[1] + headOff[1]];
   const crown: P2 = [headCenter[0], headCenter[1] - dim.headRy * 1.12];
 

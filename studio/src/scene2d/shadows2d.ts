@@ -1,10 +1,17 @@
 // Deterministic contact shadow geometry & sun direction per environment.
-// Pure module (no JSX) so tests inspect every actor, prop, and vehicle contact shadow directly.
-import type { PropPlan, ShotPlan, Vec3, VehiclePlan } from "../plan";
-import { lerp } from "../engine/geo";
-import { actorPos2D, computeCamera2D, projectPoint, STAGE, type Camera2D } from "./camera2d";
+// Pure module (zero runtime imports) so both TSX components and Node tests inspect shadows directly.
+import type { ActorPlan, PropPlan, ShotPlan, Vec3, VehiclePlan } from "../plan";
+import type { Camera2D, Camera2DOpts, ProjectedPoint, ShotCameraInput } from "./camera2d";
 
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export type ShadowCamOps = {
+  ppm: number;
+  actorPos2D: (a: Pick<ActorPlan, "x" | "z" | "walkTo">, u: number) => [number, number];
+  computeCamera2D: (shot: ShotCameraInput, uRaw: number, opts?: Camera2DOpts) => Camera2D;
+  projectPoint: (x: number, y: number, z: number, cam: Pick<Camera2D, "camX" | "zRef" | "horizonY"> & { groundOffset?: number }) => ProjectedPoint;
+};
 
 export type SunDirSpec = {
   /** Horizontal ground shadow direction (+1 = cast right, -1 = cast left) */
@@ -104,9 +111,11 @@ export const computeContactShadow = (opts: {
   footprintM: number;
   heightM?: number;
   cam: Camera2D;
+  projectPoint: ShadowCamOps["projectPoint"];
+  ppm?: number;
   waterSurface?: boolean;
 }): ContactShadowSpec | null => {
-  const { kind, id, envKind, timeOfDay, weather, wx, wy, wz, footprintM, heightM = 1.6, cam, waterSurface = false } = opts;
+  const { kind, id, envKind, timeOfDay, weather, wx, wy, wz, footprintM, heightM = 1.6, cam, projectPoint, ppm = 220, waterSurface = false } = opts;
   const gPt = projectPoint(wx, 0, wz, cam);
   if (!gPt.visible) return null;
 
@@ -119,7 +128,7 @@ export const computeContactShadow = (opts: {
   const depth = Math.max(0, gPt.depth);
   const altScale = 1 + altM * 0.12;
 
-  const rx = Math.max(6, footprintM * STAGE.ppm * gPt.scale * altScale);
+  const rx = Math.max(6, footprintM * ppm * gPt.scale * altScale);
   const ry = Math.max(3, rx * (waterSurface ? 0.16 : 0.24));
 
   // Sun-driven offset and depth-dependent softness
@@ -163,21 +172,26 @@ type ShotShadowInput = Pick<ShotPlan, "env" | "timeOfDay" | "weather" | "camera"
   Partial<Pick<ShotPlan, "from" | "to" | "transition">>;
 
 // Collect contact shadows for every actor, prop and vehicle in a shot (guaranteeing 100% coverage).
-export const collectShotContactShadows = (shot: ShotShadowInput, u: number, tSec: number): {
+export const collectShotContactShadows = (
+  shot: ShotShadowInput,
+  u: number,
+  tSec: number,
+  camOps: ShadowCamOps
+): {
   sunDir: SunDirSpec;
   isSnow: boolean;
   actors: ContactShadowSpec[];
   props: ContactShadowSpec[];
   vehicles: ContactShadowSpec[];
 } => {
-  const cam = computeCamera2D(shot, u, { tSec });
+  const cam = camOps.computeCamera2D(shot, u, { tSec });
   const envKind = shot.env.kind;
   const sunDir = sunDirectionForEnv(envKind);
   const snow = isSnowGround(envKind, shot.weather);
 
   const actors: ContactShadowSpec[] = [];
   shot.actors.forEach((a, i) => {
-    const [ax, az] = actorPos2D(a, u);
+    const [ax, az] = camOps.actorPos2D(a, u);
     const spec = computeContactShadow({
       kind: "actor",
       id: `actor_${i}`,
@@ -190,6 +204,8 @@ export const collectShotContactShadows = (shot: ShotShadowInput, u: number, tSec
       footprintM: 0.44 * ((a.heightM ?? 1.75) / 1.75),
       heightM: a.heightM ?? 1.75,
       cam,
+      projectPoint: camOps.projectPoint,
+      ppm: camOps.ppm,
     });
     if (spec) actors.push(spec);
   });
@@ -210,6 +226,8 @@ export const collectShotContactShadows = (shot: ShotShadowInput, u: number, tSec
       footprintM: fp,
       heightM: fp * 1.4,
       cam,
+      projectPoint: camOps.projectPoint,
+      ppm: camOps.ppm,
       waterSurface: pr.type === "bridge_span" || envKind === "open_sea",
     });
     if (spec) props.push(spec);
@@ -238,6 +256,8 @@ export const collectShotContactShadows = (shot: ShotShadowInput, u: number, tSec
       footprintM: fp,
       heightM: 2.4 * (v.scale ?? 1),
       cam,
+      projectPoint: camOps.projectPoint,
+      ppm: camOps.ppm,
       waterSurface: v.type === "patrol_ship" || envKind === "open_sea",
     });
     if (spec) vehicles.push(spec);

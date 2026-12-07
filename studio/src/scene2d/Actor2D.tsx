@@ -74,15 +74,18 @@ const bootPathD = (b: BootSpec, sideView: boolean, frontSign: number): string =>
 
 const torsoPathD = (rig: ActorRig): string => {
   const t = rig.segments.torso;
-  const topMid: P2 = [(t.shoulderL[0] + t.shoulderR[0]) * 0.5, (t.shoulderL[1] + t.shoulderR[1]) * 0.5 - 12];
-  const botMid: P2 = [(t.hipL[0] + t.hipR[0]) * 0.5, (t.hipL[1] + t.hipR[1]) * 0.5 + 14];
+  const topMid: P2 = [(t.shoulderL[0] + t.shoulderR[0]) * 0.5, (t.shoulderL[1] + t.shoulderR[1]) * 0.5 - 10];
+  const hemL = t.hipL[1] + 20;
+  const hemR = t.hipR[1] + 20;
+  const botMid: P2 = [(t.hipL[0] + t.hipR[0]) * 0.5, Math.max(hemL, hemR) + 12];
   return [
-    `M ${t.shoulderL[0].toFixed(1)} ${t.shoulderL[1].toFixed(1)}`,
-    `Q ${topMid[0].toFixed(1)} ${topMid[1].toFixed(1)} ${t.shoulderR[0].toFixed(1)} ${t.shoulderR[1].toFixed(1)}`,
-    `L ${t.chestR[0].toFixed(1)} ${t.chestR[1].toFixed(1)}`,
-    `Q ${t.waistR[0].toFixed(1)} ${t.waistR[1].toFixed(1)} ${t.hipR[0].toFixed(1)} ${t.hipR[1].toFixed(1)}`,
-    `Q ${botMid[0].toFixed(1)} ${botMid[1].toFixed(1)} ${t.hipL[0].toFixed(1)} ${t.hipL[1].toFixed(1)}`,
-    `Q ${t.waistL[0].toFixed(1)} ${t.waistL[1].toFixed(1)} ${t.chestL[0].toFixed(1)} ${t.chestL[1].toFixed(1)} Z`,
+    `M ${t.shoulderL[0].toFixed(1)} ${(t.shoulderL[1] + 4).toFixed(1)}`,
+    `Q ${topMid[0].toFixed(1)} ${topMid[1].toFixed(1)} ${t.shoulderR[0].toFixed(1)} ${(t.shoulderR[1] + 4).toFixed(1)}`,
+    `Q ${(t.shoulderR[0] + 6).toFixed(1)} ${((t.shoulderR[1] + t.chestR[1]) * 0.5).toFixed(1)} ${t.chestR[0].toFixed(1)} ${t.chestR[1].toFixed(1)}`,
+    `Q ${t.waistR[0].toFixed(1)} ${t.waistR[1].toFixed(1)} ${t.hipR[0].toFixed(1)} ${hemR.toFixed(1)}`,
+    `Q ${botMid[0].toFixed(1)} ${botMid[1].toFixed(1)} ${t.hipL[0].toFixed(1)} ${hemL.toFixed(1)}`,
+    `Q ${t.waistL[0].toFixed(1)} ${t.waistL[1].toFixed(1)} ${t.chestL[0].toFixed(1)} ${t.chestL[1].toFixed(1)}`,
+    `Q ${(t.shoulderL[0] - 6).toFixed(1)} ${((t.shoulderL[1] + t.chestL[1]) * 0.5).toFixed(1)} ${t.shoulderL[0].toFixed(1)} ${(t.shoulderL[1] + 4).toFixed(1)} Z`,
   ].join(" ");
 };
 
@@ -771,6 +774,10 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
   const bodyClipId = `ac_bdy_${uid}`;
   const headClipId = `ac_hd_${uid}`;
 
+  const shY = (t.shoulderL[1] + t.shoulderR[1]) * 0.5;
+  const neckX = rig.joints.neckBase[0] - 19;
+  const neckY0 = h.cy + h.ry * 0.36;
+  const neckH = Math.max(54, shY + 26 - neckY0);
   const headD = headContourD(h.cx, h.cy, h.rx, h.ry, rig.sideView);
   const torsoD = isDress ? robeOrDressPathD(rig, isRobe, tSec, o.hatColor?.length ?? 7) : torsoPathD(rig);
   const legLD = chainPathD(rig.segments.legL);
@@ -788,6 +795,7 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
         <path d={bootLD} />
         <path d={bootRD} />
         <path d={armLD} />
+        <rect x={neckX.toFixed(1)} y={neckY0.toFixed(1)} width={38} height={neckH.toFixed(1)} rx={10} />
         <path d={torsoD} />
         <path d={armRD} />
         <g transform={`rotate(${h.tiltDeg.toFixed(2)}, ${h.cx.toFixed(1)}, ${h.cy.toFixed(1)})`}>
@@ -864,7 +872,6 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
   };
 
   const cx = (t.hipL[0] + t.hipR[0]) * 0.5;
-  const shY = (t.shoulderL[1] + t.shoulderR[1]) * 0.5;
   const chY = (t.chestL[1] + t.chestR[1]) * 0.5;
   const waY = (t.waistL[1] + t.waistR[1]) * 0.5;
   const hpY = (t.hipL[1] + t.hipR[1]) * 0.5;
@@ -889,6 +896,7 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
         <path d={bootRD} />
         <path d={armLD} />
         {o.tunic && !isDress && <path d={kurtaPathD(rig, tSec, 11)} />}
+        <rect x={neckX.toFixed(1)} y={neckY0.toFixed(1)} width={38} height={neckH.toFixed(1)} rx={10} />
         <path d={torsoD} />
         <path d={armRD} />
         <g transform={`rotate(${h.tiltDeg.toFixed(2)}, ${h.cx.toFixed(1)}, ${h.cy.toFixed(1)})`}>
@@ -955,6 +963,18 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
           strokeLinecap="round"
         />
       )}
+
+      {/* Neck cylinder seated behind jacket collar (bottom) and jaw (top) */}
+      <rect
+        x={neckX.toFixed(1)}
+        y={neckY0.toFixed(1)}
+        width={38}
+        height={neckH.toFixed(1)}
+        rx={10}
+        fill={rig.skinShadow}
+        stroke={INK}
+        strokeWidth={strW}
+      />
 
       {/* LAYER 3: Torso / Jacket / Dress with uniform detail */}
       <g>
@@ -1115,33 +1135,34 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
           )}
         </g>
 
-        {/* Shoulder straps (epaulettes) on military / uniformed figures */}
+        {/* Shoulder straps (epaulettes) seated cleanly along the shoulder slope on military / uniformed figures */}
         {isMilitary && (
           <g>
             {(rig.sideView ? [1] : [-1, 1]).map((sd) => {
               const p0 = sd < 0 ? t.shoulderL : t.shoulderR;
-              const pIn: P2 = [cx + sd * 24, shY - 6];
+              const pOut: P2 = rig.sideView ? [cx - 12, shY + 2] : [p0[0] - sd * 10, p0[1] + 5];
+              const pIn: P2 = rig.sideView ? [cx + 16, shY + 2] : [cx + sd * 22, shY - 1];
               return (
                 <g key={sd}>
                   <line
-                    x1={p0[0].toFixed(1)}
-                    y1={(p0[1] - 2).toFixed(1)}
+                    x1={pOut[0].toFixed(1)}
+                    y1={pOut[1].toFixed(1)}
                     x2={pIn[0].toFixed(1)}
                     y2={pIn[1].toFixed(1)}
                     stroke={INK}
-                    strokeWidth={13}
+                    strokeWidth={9}
                     strokeLinecap="round"
                   />
                   <line
-                    x1={p0[0].toFixed(1)}
-                    y1={(p0[1] - 2).toFixed(1)}
+                    x1={pOut[0].toFixed(1)}
+                    y1={pOut[1].toFixed(1)}
                     x2={pIn[0].toFixed(1)}
                     y2={pIn[1].toFixed(1)}
                     stroke={o.epaulettes ?? shade(jacketCol, 0.82)}
-                    strokeWidth={8}
+                    strokeWidth={5.5}
                     strokeLinecap="round"
                   />
-                  <circle cx={pIn[0].toFixed(1)} cy={pIn[1].toFixed(1)} r={3.2} fill={o.buttons ?? "#d8b24a"} stroke={INK} strokeWidth={detW * 0.7} />
+                  <circle cx={pIn[0].toFixed(1)} cy={pIn[1].toFixed(1)} r={2.8} fill={o.buttons ?? "#d8b24a"} stroke={INK} strokeWidth={detW * 0.7} />
                 </g>
               );
             })}
@@ -1182,20 +1203,8 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
       {/* Near arm (drawn over torso) */}
       {renderArm(rig.segments.armR, armRD, armCol, 1)}
 
-      {/* LAYER 4: Neck, Head, Ear, Vector Face & Headgear */}
+      {/* LAYER 4: Head, Ear, Vector Face & Headgear */}
       <g>
-        {/* Neck cylinder + collar shadow */}
-        <rect
-          x={(rig.joints.neckBase[0] - 18).toFixed(1)}
-          y={(h.cy + h.ry * 0.55).toFixed(1)}
-          width={36}
-          height={44}
-          rx={10}
-          fill={rig.skinShadow}
-          stroke={INK}
-          strokeWidth={strW}
-        />
-
         {/* Ears (behind head contour) */}
         {!rig.backView && (
           rig.sideView ? (
@@ -1239,23 +1248,39 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
         {renderHatGeometry(rig, strW, detW, false)}
       </g>
 
-      {/* LAYER 5: Crisp directional cel rim light on the fire-facing side when within ~2.5 m of fire */}
+      {/* LAYER 5: Crisp directional cel rim light strictly on the outer fire-facing contour when within ~2.5 m of fire */}
       {fireBounce > 0.08 && fireSide !== 0 && (
         <g fill="none" stroke="#ffad3b" strokeLinecap="round" opacity={Math.min(0.95, 0.45 + 0.5 * fireBounce).toFixed(2)}>
-          {/* Head & Hat fire-facing rim arc */}
+          {/* Outer head & cheek contour arc */}
+          <g transform={`rotate(${h.tiltDeg.toFixed(2)}, ${h.cx.toFixed(1)}, ${h.cy.toFixed(1)})`}>
+            {rig.sideView ? (
+              fireSide > 0 ? (
+                <path
+                  d={`M ${(h.cx + h.rx * 0.82).toFixed(1)} ${(h.cy - h.ry * 0.42).toFixed(1)} Q ${(h.cx + h.rx * 1.04).toFixed(1)} ${(h.cy + h.ry * 0.14).toFixed(1)} ${(h.cx + h.rx * 0.82).toFixed(1)} ${(h.cy + h.ry * 0.68).toFixed(1)}`}
+                  strokeWidth={Math.max(4, strW * 1.65)}
+                />
+              ) : (
+                <path
+                  d={`M ${(h.cx - h.rx * 0.82).toFixed(1)} ${(h.cy - h.ry * 0.35).toFixed(1)} Q ${(h.cx - h.rx * 0.92).toFixed(1)} ${(h.cy + h.ry * 0.25).toFixed(1)} ${(h.cx - h.rx * 0.6).toFixed(1)} ${(h.cy + h.ry * 0.84).toFixed(1)}`}
+                  strokeWidth={Math.max(4, strW * 1.65)}
+                />
+              )
+            ) : (
+              <path
+                d={`M ${(h.cx + fireSide * h.rx * 0.86).toFixed(1)} ${(h.cy - h.ry * 0.48).toFixed(1)} C ${(h.cx + fireSide * h.rx * 1.0).toFixed(1)} ${(h.cy - h.ry * 0.16).toFixed(1)}, ${(h.cx + fireSide * h.rx * 0.95).toFixed(1)} ${(h.cy + h.ry * 0.42).toFixed(1)}, ${(h.cx + fireSide * h.rx * 0.64).toFixed(1)} ${(h.cy + h.ry * 0.8).toFixed(1)}`}
+                strokeWidth={Math.max(4, strW * 1.65)}
+              />
+            )}
+          </g>
+          {/* Shoulder & torso fire-facing outer rim */}
           <path
-            d={`M ${(h.cx + fireSide * h.rx * 0.32).toFixed(1)} ${(h.cy - h.ry * 0.95).toFixed(1)} Q ${(h.cx + fireSide * h.rx * 1.06).toFixed(1)} ${h.cy.toFixed(1)} ${(h.cx + fireSide * h.rx * 0.45).toFixed(1)} ${(h.cy + h.ry * 0.92).toFixed(1)}`}
-            strokeWidth={Math.max(4, strW * 1.65)}
+            d={`M ${(fireSide < 0 ? t.shoulderL[0] - 2 : t.shoulderR[0] + 2).toFixed(1)} ${((fireSide < 0 ? t.shoulderL[1] : t.shoulderR[1]) + 4).toFixed(1)} L ${(fireSide < 0 ? t.chestL[0] - 2 : t.chestR[0] + 2).toFixed(1)} ${(fireSide < 0 ? t.chestL[1] : t.chestR[1]).toFixed(1)} L ${(fireSide < 0 ? t.hipL[0] - 2 : t.hipR[0] + 2).toFixed(1)} ${((fireSide < 0 ? t.hipL[1] : t.hipR[1]) + 18).toFixed(1)}`}
+            strokeWidth={Math.max(4, strW * 1.5)}
           />
-          {/* Shoulder & torso fire-facing rim */}
+          {/* Fire-facing outer trouser edge */}
           <path
-            d={`M ${(fireSide < 0 ? t.shoulderL[0] : t.shoulderR[0]).toFixed(1)} ${(fireSide < 0 ? t.shoulderL[1] : t.shoulderR[1]).toFixed(1)} L ${(fireSide < 0 ? t.chestL[0] : t.chestR[0]).toFixed(1)} ${(fireSide < 0 ? t.chestL[1] : t.chestR[1]).toFixed(1)} L ${(fireSide < 0 ? t.hipL[0] : t.hipR[0]).toFixed(1)} ${(fireSide < 0 ? t.hipL[1] : t.hipR[1]).toFixed(1)}`}
-            strokeWidth={Math.max(4, strW * 1.55)}
-          />
-          {/* Fire-facing outer leg edge */}
-          <path
-            d={`M ${(fireSide < 0 ? rig.joints.hipL[0] : rig.joints.hipR[0]).toFixed(1)} ${(fireSide < 0 ? rig.joints.hipL[1] : rig.joints.hipR[1]).toFixed(1)} L ${(fireSide < 0 ? rig.joints.kneeL[0] : rig.joints.kneeR[0]).toFixed(1)} ${(fireSide < 0 ? rig.joints.kneeL[1] : rig.joints.kneeR[1]).toFixed(1)} L ${(fireSide < 0 ? rig.joints.ankleL[0] : rig.joints.ankleR[0]).toFixed(1)} ${(fireSide < 0 ? rig.joints.ankleL[1] : rig.joints.ankleR[1]).toFixed(1)}`}
-            strokeWidth={Math.max(3.5, strW * 1.3)}
+            d={`M ${((fireSide < 0 ? rig.joints.hipL[0] : rig.joints.hipR[0]) + fireSide * 18).toFixed(1)} ${((fireSide < 0 ? rig.joints.hipL[1] : rig.joints.hipR[1]) + 22).toFixed(1)} L ${((fireSide < 0 ? rig.joints.kneeL[0] : rig.joints.kneeR[0]) + fireSide * 14).toFixed(1)} ${(fireSide < 0 ? rig.joints.kneeL[1] : rig.joints.kneeR[1]).toFixed(1)} L ${((fireSide < 0 ? rig.joints.ankleL[0] : rig.joints.ankleR[0]) + fireSide * 10).toFixed(1)} ${(fireSide < 0 ? rig.joints.ankleL[1] : rig.joints.ankleR[1]).toFixed(1)}`}
+            strokeWidth={Math.max(3.5, strW * 1.25)}
           />
         </g>
       )}

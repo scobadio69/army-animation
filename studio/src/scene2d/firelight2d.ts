@@ -1,11 +1,18 @@
 // Pure deterministic firelight evaluation: collects campfire & burning_structure sources,
 // evaluates directional rim light (~2.5 m reach + structure reach), warm face/chest bounce,
-// lit ground pools, and background distance falloff.
-import type { PropPlan, ShotPlan, Vec3, VehiclePlan } from "../plan";
-import { lerp } from "../engine/geo";
-import { actorPos2D, computeCamera2D, projectPoint, STAGE, type Camera2D } from "./camera2d";
+// lit ground pools, and background distance falloff. Zero runtime imports for Node test compatibility.
+import type { ActorPlan, PropPlan, ShotPlan, Vec3, VehiclePlan } from "../plan";
+import type { Camera2D, Camera2DOpts, ProjectedPoint, ShotCameraInput } from "./camera2d";
 
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export type FireCamOps = {
+  ppm: number;
+  actorPos2D: (a: Pick<ActorPlan, "x" | "z" | "walkTo">, u: number) => [number, number];
+  computeCamera2D: (shot: ShotCameraInput, uRaw: number, opts?: Camera2DOpts) => Camera2D;
+  projectPoint: (x: number, y: number, z: number, cam: Pick<Camera2D, "camX" | "zRef" | "horizonY"> & { groundOffset?: number }) => ProjectedPoint;
+};
 
 export type FireSource = {
   kind: "campfire" | "burning_structure";
@@ -73,7 +80,8 @@ export const evaluateFireLight = (
   wz: number,
   fires: FireSource[],
   cam: Camera2D,
-  tSec: number
+  tSec: number,
+  projectPoint: FireCamOps["projectPoint"]
 ): FireLightHit | null => {
   if (fires.length === 0) return null;
   let bestStrength = 0;
@@ -120,18 +128,18 @@ type ShotFireInput = Pick<ShotPlan, "env" | "timeOfDay" | "weather" | "camera" |
   Partial<Pick<ShotPlan, "from" | "to" | "transition">>;
 
 /** Evaluate firelight across all actors, props, vehicles, ground pools and background falloff in a shot. */
-export const evaluateShotFireLighting = (shot: ShotFireInput, u: number, tSec: number) => {
-  const cam = computeCamera2D(shot, u, { tSec });
+export const evaluateShotFireLighting = (shot: ShotFireInput, u: number, tSec: number, camOps: FireCamOps) => {
+  const cam = camOps.computeCamera2D(shot, u, { tSec });
   const fires = collectFireSources(shot);
 
   const actors = shot.actors.map((a, i) => {
-    const [ax, az] = actorPos2D(a, u);
-    const hit = evaluateFireLight(ax, 1.0, az, fires, cam, tSec);
+    const [ax, az] = camOps.actorPos2D(a, u);
+    const hit = evaluateFireLight(ax, 1.0, az, fires, cam, tSec, camOps.projectPoint);
     return { index: i, x: ax, z: az, hit };
   });
 
   const props = shot.props.map((pr: PropPlan, i: number) => {
-    const hit = pr.type === "campfire" ? null : evaluateFireLight(pr.x, (pr.y ?? 0) + 0.4, pr.z, fires, cam, tSec);
+    const hit = pr.type === "campfire" ? null : evaluateFireLight(pr.x, (pr.y ?? 0) + 0.4, pr.z, fires, cam, tSec, camOps.projectPoint);
     return { index: i, type: pr.type, x: pr.x, z: pr.z, hit };
   });
 
@@ -140,16 +148,16 @@ export const evaluateShotFireLighting = (shot: ShotFireInput, u: number, tSec: n
     const moving = v.motion !== "parked" && v.motion !== "hover";
     const t = moving ? u : 0;
     const pos: Vec3 = [lerp(v.from[0], to[0], t), lerp(v.from[1], to[1], t), lerp(v.from[2], to[2], t)];
-    const hit = evaluateFireLight(pos[0], pos[1] + 1.0, pos[2], fires, cam, tSec);
+    const hit = evaluateFireLight(pos[0], pos[1] + 1.0, pos[2], fires, cam, tSec, camOps.projectPoint);
     return { index: i, type: v.type, hit };
   });
 
   const groundPools = fires
     .map((f, fi) => {
-      const gp = projectPoint(f.x, 0, f.z, cam);
+      const gp = camOps.projectPoint(f.x, 0, f.z, cam);
       if (!gp.visible) return null;
       const pulse = 1 + 0.08 * Math.sin(tSec * 11 + fi * 2.1);
-      const rx = f.reachM * STAGE.ppm * gp.scale * pulse;
+      const rx = f.reachM * camOps.ppm * gp.scale * pulse;
       return {
         index: fi,
         kind: f.kind,

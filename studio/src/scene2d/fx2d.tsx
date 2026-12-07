@@ -3,12 +3,12 @@
 // depth-layered weather (snow, rain + impact rings, dust/mist bands), ambient air/dust motes, and cloth/flag/hair wave helpers.
 // 100% deterministic from (tSec, seed) — pure math delegated to fxMath2d.ts.
 import React from "react";
+import { flagGeometry, FLAG_COLORS } from "../engine/flag";
 import { projectPoint, type Camera2D } from "./camera2d";
 import {
   ambientMotes,
   clothFlutter,
   fire,
-  flagWave,
   hairSway,
   hash01,
   INK_2D,
@@ -18,12 +18,63 @@ import {
   type TongueLayer,
 } from "./fxMath2d";
 
-export { clothFlutter, fire, flagWave, hairSway, hash01, INK_2D, smoke, ambientMotes };
+export { clothFlutter, fire, hairSway, hash01, INK_2D, smoke, ambientMotes };
 export type { FireSpec, SmokePuff, TongueLayer };
 
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 const fract = (x: number) => x - Math.floor(x);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export const flagWave = (w: number, h: number, t: number, wind = 1, segments = 14) => {
+  const amp = h * 0.095 * clamp(Math.abs(wind), 0.35, 1.8);
+  const dyAt = (xNorm: number) =>
+    amp * xNorm * (Math.sin(xNorm * 5.2 - t * 5.6) + 0.35 * Math.sin(xNorm * 9.5 - t * 8.4));
+  const f = flagGeometry(h);
+  const scaleX = w / f.width;
+  const bandPaths = f.bands.map((b) => {
+    const topPts: string[] = [];
+    const botPts: string[] = [];
+    for (let i = 0; i <= segments; i++) {
+      const xn = i / segments;
+      const x = xn * w;
+      const dy = dyAt(xn);
+      topPts.push(`${x.toFixed(1)},${(b.y + dy).toFixed(1)}`);
+      botPts.unshift(`${x.toFixed(1)},${(b.y + b.h + dy).toFixed(1)}`);
+    }
+    return { color: b.color, d: `M${topPts.join(" L")} L${botPts.join(" L")} Z` };
+  });
+  const outlinePtsTop: string[] = [];
+  const outlinePtsBot: string[] = [];
+  for (let i = 0; i <= segments; i++) {
+    const xn = i / segments;
+    const x = xn * w;
+    const dy = dyAt(xn);
+    outlinePtsTop.push(`${x.toFixed(1)},${dy.toFixed(1)}`);
+    outlinePtsBot.unshift(`${x.toFixed(1)},${(h + dy).toFixed(1)}`);
+  }
+  const outlineD = `M${outlinePtsTop.join(" L")} L${outlinePtsBot.join(" L")} Z`;
+  const chakraShiftY = dyAt(0.5);
+  const chakraTiltDeg = ((dyAt(0.58) - dyAt(0.42)) / (0.16 * w)) * (180 / Math.PI) * 0.65;
+  return {
+    bandPaths,
+    outlineD,
+    chakra: {
+      cx: f.chakra.cx * scaleX,
+      cy: f.chakra.cy + chakraShiftY,
+      r: f.chakra.r,
+      rimWidth: f.chakra.rimWidth,
+      hubR: f.chakra.hubR,
+      spokes: f.chakra.spokes.map((s) => ({
+        x1: s.x1 * scaleX,
+        y1: s.y1 + chakraShiftY,
+        x2: s.x2 * scaleX,
+        y2: s.y2 + chakraShiftY,
+      })),
+      tiltDeg: chakraTiltDeg,
+    },
+    flagColors: FLAG_COLORS,
+  };
+};
 
 // Heat shimmer never draws a grey/white haze; optical displacement happens via SVG feDisplacementMap in World2D.
 export const HeatShimmer: React.FC<{ x: number; y: number; size: number; wind: number; seed: number; t: number }> = () => null;
