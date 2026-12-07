@@ -41,10 +41,10 @@ const chainPathD = (c: SegmentChain, rScale = 1): string => {
     `M ${q1[0][0].toFixed(1)} ${q1[0][1].toFixed(1)}`,
     `Q ${q1[1][0].toFixed(1)} ${q1[1][1].toFixed(1)} ${mOuter[0].toFixed(1)} ${mOuter[1].toFixed(1)}`,
     `L ${q2[1][0].toFixed(1)} ${q2[1][1].toFixed(1)}`,
-    `A ${r2.toFixed(1)} ${r2.toFixed(1)} 0 0 1 ${q2[2][0].toFixed(1)} ${q2[2][1].toFixed(1)}`,
+    `A ${r2.toFixed(1)} ${r2.toFixed(1)} 0 0 0 ${q2[2][0].toFixed(1)} ${q2[2][1].toFixed(1)}`,
     `Q ${q2[3][0].toFixed(1)} ${q2[3][1].toFixed(1)} ${mInner[0].toFixed(1)} ${mInner[1].toFixed(1)}`,
     `L ${q1[3][0].toFixed(1)} ${q1[3][1].toFixed(1)}`,
-    `A ${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 1 ${q1[0][0].toFixed(1)} ${q1[0][1].toFixed(1)} Z`,
+    `A ${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 0 ${q1[0][0].toFixed(1)} ${q1[0][1].toFixed(1)} Z`,
   ].join(" ");
 };
 
@@ -192,22 +192,37 @@ const renderHatGeometry = (
   if (hat === "beret") {
     const dir = rig.sideView ? -1 : 1;
     const crownY = topY + ry * 0.28;
+    const hairCol = o.hair ?? "#1c1512";
     return wrap(
       <g>
+        {/* Nape & temple hairline visible beneath beret rim */}
+        {!silhouetteOnly && (
+          <path
+            d={
+              rig.sideView
+                ? `M ${(cx - rx * 0.9).toFixed(1)} ${(crownY + 4).toFixed(1)} Q ${(cx - rx * 0.96).toFixed(1)} ${(cy + 8).toFixed(1)} ${(cx - rx * 0.62).toFixed(1)} ${(cy + ry * 0.34).toFixed(1)} L ${(cx - rx * 0.44).toFixed(1)} ${(crownY + 8).toFixed(1)} Z`
+                : `M ${(cx - rx * 0.92).toFixed(1)} ${(crownY + 4).toFixed(1)} Q ${(cx - rx * 1.0).toFixed(1)} ${(cy - 2).toFixed(1)} ${(cx - rx * 0.86).toFixed(1)} ${(cy + 12).toFixed(1)} L ${(cx - rx * 0.72).toFixed(1)} ${(crownY + 10).toFixed(1)} Z M ${(cx + rx * 0.92).toFixed(1)} ${(crownY + 2).toFixed(1)} Q ${(cx + rx * 1.0).toFixed(1)} ${(cy - 2).toFixed(1)} ${(cx + rx * 0.86).toFixed(1)} ${(cy + 12).toFixed(1)} L ${(cx + rx * 0.72).toFixed(1)} ${(crownY + 8).toFixed(1)} Z`
+            }
+            fill={hairCol}
+            stroke={INK}
+            strokeWidth={detW}
+          />
+        )}
         {/* Soft tilted wool beret crown */}
         <ellipse
-          cx={(cx - dir * 12).toFixed(1)}
-          cy={(crownY - 12).toFixed(1)}
+          cx={(cx - dir * 10).toFixed(1)}
+          cy={(crownY - 10).toFixed(1)}
           rx={rx * 1.24}
           ry={ry * 0.38}
-          transform={`rotate(${-8 * dir}, ${cx - dir * 12}, ${crownY - 12})`}
+          transform={`rotate(${-6 * dir}, ${cx - dir * 10}, ${crownY - 10})`}
           fill={fillCol(col)}
           stroke={silhouetteOnly ? "none" : INK}
           strokeWidth={sw}
         />
-        {/* Leather cap band */}
+        {/* Leather cap band aligned flush with tilted beret rim */}
         <path
-          d={`M ${(cx - rx * 0.94).toFixed(1)} ${(crownY + 4).toFixed(1)} Q ${cx.toFixed(1)} ${(crownY + 16).toFixed(1)} ${(cx + rx * 0.94).toFixed(1)} ${(crownY + 4).toFixed(1)}`}
+          d={`M ${(cx - rx * 0.94).toFixed(1)} ${(crownY + 3).toFixed(1)} Q ${cx.toFixed(1)} ${(crownY + 13).toFixed(1)} ${(cx + rx * 0.94).toFixed(1)} ${(crownY + 2).toFixed(1)}`}
+          transform={`rotate(${-4 * dir}, ${cx.toFixed(1)}, ${(crownY + 4).toFixed(1)})`}
           fill="none"
           stroke={silhouetteOnly ? "none" : bandCol}
           strokeWidth={Math.max(4, sw * 2.2)}

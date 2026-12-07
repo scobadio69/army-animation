@@ -725,8 +725,11 @@ export const computeActorRig = (opts: ComputeRigOpts): ActorRig => {
     };
   };
 
-  const armL = computeArm(-1, shoulderL, gait ? gait.armL.swingDeg : 0, gait ? gait.armL.elbowDeg : 12);
-  const armR = computeArm(1, shoulderR, gait ? gait.armR.swingDeg : 0, gait ? gait.armR.elbowDeg : 12);
+  // Seat glenohumeral arm pivot inside shoulder slope so sleeve caps align flush with collarbone instead of bulging above
+  const armAnchorL: P2 = [shoulderL[0] + (sideView ? 0 : 2), shoulderL[1] + 9];
+  const armAnchorR: P2 = [shoulderR[0] - (sideView ? 0 : 2), shoulderR[1] + 9];
+  const armL = computeArm(-1, armAnchorL, gait ? gait.armL.swingDeg : 0, gait ? gait.armL.elbowDeg : 12);
+  const armR = computeArm(1, armAnchorR, gait ? gait.armR.swingDeg : 0, gait ? gait.armR.elbowDeg : 12);
 
   const armCounterSwingDeg = gait ? +Math.abs(gait.armL.swingDeg - gait.armR.swingDeg).toFixed(1) : 0;
 

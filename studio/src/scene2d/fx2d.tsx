@@ -354,13 +354,10 @@ export const Water2D: React.FC<WaterOptions> = ({
               points={crestPts}
               fill="none"
               stroke={foamColor}
-              strokeWidth={2.2 + bIdx * 0.9}
-              strokeDasharray={`${28 + bIdx * 14} ${18 + bIdx * 10}`}
-              strokeDashoffset={(t * 48 * (bIdx % 2 === 0 ? -1 : 1)).toFixed(1)}
+              strokeWidth={1.6 + bIdx * 0.55}
               strokeLinecap="round"
-              opacity={0.72}
+              opacity={0.42}
             />
-            <polyline points={crestPts} fill="none" stroke={INK_2D} strokeWidth={1.6 + bIdx * 0.5} opacity={0.4} />
           </g>
         );
       })}
