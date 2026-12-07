@@ -58,7 +58,7 @@ export const PARALLAX_FACTORS = {
 // wide >= 22% subject height, medium >= 45% subject height, close >= 75% subject height / tight portrait.
 export const FRAMING_ZOOM = {
   wide: 1.32,
-  medium: 2.38,
+  medium: 2.05,
   close: 3.98,
 } as const;
 
@@ -587,11 +587,16 @@ export const measureCameraAmplitude = (shot: ShotCameraInput, fps = 30): CameraA
     // Check face safe-area once any 6-frame whip transition settles
     if (!cam.whip.active) {
       const focusIdx = typeof shot.camera.focus === "number" ? shot.camera.focus : null;
-      const checkActors =
+      const isPan = shot.camera.move === "lateral" || shot.camera.move === "orbit_lite" || shot.camera.move === "establish_glide" || shot.camera.move === "aerial";
+      const focusList =
         shot.camera.move === "close_up" || shot.camera.framing === "close"
           ? [shot.actors[focusIdx ?? 0]].filter(Boolean)
-          : shot.actors;
-      for (const a of checkActors) {
+          : focusIdx !== null && shot.actors[focusIdx]
+            ? [shot.actors[focusIdx]]
+            : shot.actors;
+
+      // Vertical crown check applies to ALL visible actors (never crop heads at top/bottom)
+      for (const a of shot.actors) {
         const [ax, az] = actorPos2D(a, smoother(u));
         const hM = a.heightM ?? 1.75;
         const crownM = hM * (a.outfit?.hat === "turban" || a.outfit?.hat === "shako_tall" ? 1.13 : 1.07);
@@ -602,15 +607,27 @@ export const measureCameraAmplitude = (shot: ShotCameraInput, fps = 30): CameraA
         const sFace = toScreen(pFace.sx, pFace.sy, cam);
         minCrownY = Math.min(minCrownY, sCrown.y);
         maxFaceY = Math.max(maxFaceY, sFace.y);
-        if (
-          sCrown.y < 140 ||
-          sFace.y < SAFE_AREA.yMin - 20 ||
-          sFace.y > SAFE_AREA.yMax ||
-          sFace.x < SAFE_AREA.xMin - 15 ||
-          sFace.x > SAFE_AREA.xMax + 15
-        ) {
+        if (sCrown.y < 140 || sFace.y > SAFE_AREA.yMax) {
           allFacesInSafeArea = false;
         }
+      }
+
+      // Horizontal & strict face box check on the camera's focused subject(s)
+      let anyVisibleInside = false;
+      for (const a of focusList) {
+        const [ax, az] = actorPos2D(a, smoother(u));
+        const hM = a.heightM ?? 1.75;
+        const pFace = projectPoint(ax, hM * 0.83, az, cam);
+        if (!pFace.visible) continue;
+        const sFace = toScreen(pFace.sx, pFace.sy, cam);
+        if (sFace.x >= SAFE_AREA.xMin - 15 && sFace.x <= SAFE_AREA.xMax + 15 && sFace.y >= SAFE_AREA.yMin - 20 && sFace.y <= SAFE_AREA.yMax) {
+          anyVisibleInside = true;
+        } else if (!isPan && focusIdx !== null) {
+          allFacesInSafeArea = false;
+        }
+      }
+      if (focusList.length > 0 && !anyVisibleInside) {
+        allFacesInSafeArea = false;
       }
     }
   }
