@@ -32,7 +32,7 @@ PRODUCTION (each command refuses to run if its gate fails)
   review <episode.json> --reviewer <name>  stamp the 10-item safety review onto the current script
   assets:find <query> [--episode ep.json]  search the reusable asset library
   assets:validate                          validate every library asset record
-  tts <episode.json> [--force]             Cartesia narration (needs ${KEY_ENV}); per-line cache
+  tts <episode.json> [--force]             Cartesia narration (needs ${KEY_ENV}); ONE request for the whole script
       [--import narration.wav]             use a manually generated narration (timing estimated)
       [--demo-placeholder]                 FIXTURES ONLY: Windows system voice, never publishable
   timing <episode.json> [--estimate]       apply narration timing to script lines; writes captions.srt
