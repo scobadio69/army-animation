@@ -10,6 +10,7 @@ import { SKY, type TimeOfDay } from "../scene/environments";
 import { projectPoint, STAGE, toScreen, type Camera2D } from "./camera2d";
 import { clothFlutter, Fire2D, hairSway, INK_2D, RainImpacts2D, Smoke2D, Water2D, WetSpecularStreak } from "./fx2d";
 import { PROP_FOOTPRINT_M, Prop2D } from "./props2d";
+import { computeContactShadow, sunDirectionForEnv, type ContactShadowSpec } from "./shadows2d";
 
 const M = STAGE.ppm;
 const INK = INK_2D;
@@ -23,17 +24,44 @@ export type EnvDrawable = {
   render: (cam: Camera2D) => React.ReactNode;
 };
 
-/** Soft radial-gradient contact shadow ellipse in stage/local units, squashed by perspective depth. */
+/** Soft radial-gradient contact shadow ellipse (supports world-space ContactShadowSpec with sun offset, depth blur & snow blue-grey). */
 export const ContactShadow2D: React.FC<{
-  rx: number;
-  ry: number;
+  spec?: ContactShadowSpec | null;
+  rx?: number;
+  ry?: number;
   opacity?: number;
   cx?: number;
   cy?: number;
   gradId?: string;
-}> = ({ rx, ry, opacity = 0.34, cx = 0, cy = 2, gradId = "soft-contact-grad" }) => (
-  <ellipse cx={cx.toFixed(1)} cy={cy.toFixed(1)} rx={Math.max(4, rx).toFixed(1)} ry={Math.max(2, ry).toFixed(1)} fill={`url(#${gradId})`} opacity={opacity.toFixed(2)} />
-);
+  snow?: boolean;
+}> = ({ spec, rx = 40, ry = 10, opacity = 0.42, cx = 0, cy = 2, gradId, snow = false }) => {
+  if (spec) {
+    const gId = gradId ?? (spec.isSnowShadow ? "snow-contact-grad" : "soft-contact-grad");
+    const blurF = spec.blurPx > 5.4 ? "url(#shadow-blur-far)" : spec.blurPx > 3.2 ? "url(#shadow-blur-mid)" : undefined;
+    return (
+      <ellipse
+        cx={spec.cx.toFixed(1)}
+        cy={spec.cy.toFixed(1)}
+        rx={Math.max(4, spec.rx).toFixed(1)}
+        ry={Math.max(2, spec.ry).toFixed(1)}
+        fill={`url(#${gId})`}
+        opacity={spec.opacity.toFixed(2)}
+        filter={blurF}
+      />
+    );
+  }
+  const gId = gradId ?? (snow ? "snow-contact-grad" : "soft-contact-grad");
+  return (
+    <ellipse
+      cx={cx.toFixed(1)}
+      cy={cy.toFixed(1)}
+      rx={Math.max(4, rx).toFixed(1)}
+      ry={Math.max(2, ry).toFixed(1)}
+      fill={`url(#${gId})`}
+      opacity={opacity.toFixed(2)}
+    />
+  );
+};
 
 const ridgePath = (seed: number, x0: number, width: number, baseY: number, maxH: number, peaks: number, jagged = true): string => {
   const r = rng(seed);
@@ -170,7 +198,7 @@ const SkyBands: React.FC<{ tod: TimeOfDay; horizonY: number; tSec: number; seed:
           <stop offset="100%" stopColor={low} />
         </linearGradient>
       </defs>
-      <rect x={-900} y={-900} width={2880} height={horizonY + 940} fill={`url(#${gradId})`} />
+      <rect x={-1600} y={-1600} width={4280} height={horizonY + 2100} fill={`url(#${gradId})`} />
 
       {/* Stars at night / open_sea night */}
       {(tod === "night" || kind === "open_sea") && (
@@ -363,8 +391,8 @@ export const EnvSkyAndGround2D: React.FC<{
   const seed = env.seed ?? 1;
   const hy = toScreen(STAGE.width / 2, cam.horizonY, cam).y;
   const px = cam.parallaxX * Math.min(1, cam.zoom) + cam.tx * 0.35;
-  const xSpan0 = -360;
-  const xSpanW = 1800;
+  const xSpan0 = -900;
+  const xSpanW = 2880;
   const { low: skyHaze } = skyPaletteFor(tod, kind);
   const rainOn = weather === "rain";
 
@@ -396,89 +424,95 @@ export const EnvSkyAndGround2D: React.FC<{
   const midMix = (col: string) => mix(col, skyHaze, 0.27);
   const farInk = mix(INK, skyHaze, 0.56);
   const midInk = mix(INK, skyHaze, 0.36);
+  const surfPulse = 8 * Math.sin(tSec * 2.1);
 
   return (
     <g>
-      <SkyBands tod={tod} horizonY={hy} tSec={tSec} seed={seed} kind={kind} parallaxX={px} idPrefix={idPrefix} />
+      {/* Sky plane: 0.2x parallax scale & pan */}
+      <g transform={cam.layers.sky.transform}>
+        <SkyBands tod={tod} horizonY={hy} tSec={tSec} seed={seed} kind={kind} parallaxX={px * 0.2} idPrefix={idPrefix} />
+      </g>
 
-      {/* Far Ridge / Skyline layers with 25-45% atmospheric sky fade */}
-      {(kind === "himalaya_snow" || kind === "tent_camp_snow") && (() => {
-        const capFar = snowCapPaths(seed + 10, xSpan0, xSpanW, hy + 18, 340, 7, 0.54);
-        const capMid = snowCapPaths(seed + 25, xSpan0, xSpanW, hy + 22, 210, 8, 0.58);
-        return (
-          <g transform={`translate(${(px * 0.25).toFixed(1)}, 0)`}>
-            <path d={ridgePath(seed + 10, xSpan0, xSpanW, hy + 18, 340, 7, true)} fill={farMix("#6c7d96")} stroke={farInk} strokeWidth={4} strokeLinejoin="round" />
-            <path d={capFar.lit} fill={farMix("#f1f6fc")} stroke={farInk} strokeWidth={3} strokeLinejoin="round" />
-            <path d={capFar.shadow} fill={farMix("#bfd2e8")} />
-            <path d={ridgePath(seed + 25, xSpan0, xSpanW, hy + 22, 210, 8, true)} fill={midMix("#54637a")} stroke={midInk} strokeWidth={4.5} strokeLinejoin="round" />
-            <path d={capMid.lit} fill={midMix("#e8eff8")} stroke={midInk} strokeWidth={3} strokeLinejoin="round" />
-            <path d={capMid.shadow} fill={midMix("#b8cde4")} />
+      {/* Far Ridge / Skyline plane: 0.45x parallax scale & pan anchored cleanly to horizon */}
+      <g transform={cam.layers.far.transform}>
+        {(kind === "himalaya_snow" || kind === "tent_camp_snow") && (() => {
+          const capFar = snowCapPaths(seed + 10, xSpan0, xSpanW, hy + 18, 340, 9, 0.54);
+          const capMid = snowCapPaths(seed + 25, xSpan0, xSpanW, hy + 22, 210, 10, 0.58);
+          return (
+            <g>
+              <path d={ridgePath(seed + 10, xSpan0, xSpanW, hy + 18, 340, 9, true)} fill={farMix("#6c7d96")} stroke={farInk} strokeWidth={3.2} strokeLinejoin="round" />
+              <path d={capFar.lit} fill={farMix("#f1f6fc")} stroke={farInk} strokeWidth={1.8} strokeLinejoin="round" />
+              <path d={capFar.shadow} fill={farMix("#bfd2e8")} />
+              <path d={ridgePath(seed + 25, xSpan0, xSpanW, hy + 22, 210, 10, true)} fill={midMix("#54637a")} stroke={midInk} strokeWidth={3.6} strokeLinejoin="round" />
+              <path d={capMid.lit} fill={midMix("#e8eff8")} stroke={midInk} strokeWidth={1.8} strokeLinejoin="round" />
+              <path d={capMid.shadow} fill={midMix("#b8cde4")} />
+            </g>
+          );
+        })()}
+
+        {(kind === "tent_camp" ||
+          kind === "village" ||
+          kind === "airfield" ||
+          kind === "parade_ground" ||
+          kind === "memorial" ||
+          kind === "bridge" ||
+          kind === "burning_structure") && (
+          <g>
+            <path
+              d={ridgePath(seed + 30, xSpan0, xSpanW, hy + 12, 155, 8, false)}
+              fill={farMix(accentCol ? mix(accentCol, "#788a78", 0.5) : "#788c76")}
+              stroke={farInk}
+              strokeWidth={3.0}
+            />
+            <path
+              d={ridgePath(seed + 45, xSpan0, xSpanW, hy + 16, 90, 9, false)}
+              fill={midMix(accentCol ? mix(accentCol, "#5c705c", 0.5) : "#627660")}
+              stroke={midInk}
+              strokeWidth={3.2}
+            />
           </g>
-        );
-      })()}
+        )}
 
-      {(kind === "tent_camp" ||
-        kind === "village" ||
-        kind === "airfield" ||
-        kind === "parade_ground" ||
-        kind === "memorial" ||
-        kind === "bridge" ||
-        kind === "burning_structure") && (
-        <g transform={`translate(${(px * 0.25).toFixed(1)}, 0)`}>
-          <path
-            d={ridgePath(seed + 30, xSpan0, xSpanW, hy + 12, 155, 6, false)}
-            fill={farMix(accentCol ? mix(accentCol, "#788a78", 0.5) : "#788c76")}
-            stroke={farInk}
-            strokeWidth={3.8}
-          />
-          <path
-            d={ridgePath(seed + 45, xSpan0, xSpanW, hy + 16, 90, 7, false)}
-            fill={midMix(accentCol ? mix(accentCol, "#5c705c", 0.5) : "#627660")}
-            stroke={midInk}
-            strokeWidth={4}
-          />
-        </g>
-      )}
+        {kind === "forest" && (
+          <g>
+            <path d={ridgePath(seed + 50, xSpan0, xSpanW, hy + 12, 195, 11, true)} fill={farMix("#3b5a45")} stroke={farInk} strokeWidth={3.2} />
+            <path d={ridgePath(seed + 60, xSpan0, xSpanW, hy + 18, 120, 14, true)} fill={midMix(accentCol ?? "#2b4a36")} stroke={midInk} strokeWidth={3.4} />
+          </g>
+        )}
 
-      {kind === "forest" && (
-        <g transform={`translate(${(px * 0.28).toFixed(1)}, 0)`}>
-          <path d={ridgePath(seed + 50, xSpan0, xSpanW, hy + 12, 195, 9, true)} fill={farMix("#3b5a45")} stroke={farInk} strokeWidth={4} />
-          <path d={ridgePath(seed + 60, xSpan0, xSpanW, hy + 18, 120, 12, true)} fill={midMix(accentCol ?? "#2b4a36")} stroke={midInk} strokeWidth={4.2} />
-        </g>
-      )}
+        {kind === "desert" && (
+          <g>
+            <path d={ridgePath(seed + 70, xSpan0, xSpanW, hy + 14, 145, 7, false)} fill={farMix("#c4945e")} stroke={farInk} strokeWidth={3.2} />
+            <path d={ridgePath(seed + 80, xSpan0, xSpanW, hy + 20, 84, 8, false)} fill={midMix("#d4a66d")} stroke={midInk} strokeWidth={3.4} />
+          </g>
+        )}
 
-      {kind === "desert" && (
-        <g transform={`translate(${(px * 0.25).toFixed(1)}, 0)`}>
-          <path d={ridgePath(seed + 70, xSpan0, xSpanW, hy + 14, 145, 5, false)} fill={farMix("#c4945e")} stroke={farInk} strokeWidth={4} />
-          <path d={ridgePath(seed + 80, xSpan0, xSpanW, hy + 20, 84, 6, false)} fill={midMix("#d4a66d")} stroke={midInk} strokeWidth={4.2} />
-        </g>
-      )}
+        {kind === "city" && (
+          <g>
+            {Array.from({ length: 22 }, (_, i) => {
+              const r = rng(seed + i * 7);
+              const bw = 85 + r() * 70;
+              const bh = 110 + r() * 190;
+              const bx = -580 + i * 105;
+              return <rect key={i} x={bx} y={hy - bh + 15} width={bw} height={bh} fill={farMix(i % 2 ? "#7a828c" : "#8e96a0")} stroke={farInk} strokeWidth={3.0} />;
+            })}
+          </g>
+        )}
 
-      {kind === "city" && (
-        <g transform={`translate(${(px * 0.25).toFixed(1)}, 0)`}>
-          {Array.from({ length: 16 }, (_, i) => {
-            const r = rng(seed + i * 7);
-            const bw = 85 + r() * 70;
-            const bh = 110 + r() * 190;
-            const bx = -240 + i * 105;
-            return <rect key={i} x={bx} y={hy - bh + 15} width={bw} height={bh} fill={farMix(i % 2 ? "#7a828c" : "#8e96a0")} stroke={farInk} strokeWidth={3.5} />;
-          })}
-        </g>
-      )}
+        {kind === "battlefield" && (
+          <g>
+            <path d={ridgePath(seed + 90, xSpan0, xSpanW, hy + 15, 105, 9, true)} fill={farMix("#47433e")} stroke={farInk} strokeWidth={3.2} />
+            <Smoke2D x={220} y={hy - 10} size={75} wind={0.4} seed={seed + 1} t={tSec} particlesScale={particlesScale} dark />
+            <Smoke2D x={820} y={hy - 6} size={90} wind={0.4} seed={seed + 5} t={tSec} particlesScale={particlesScale} dark />
+          </g>
+        )}
 
-      {kind === "battlefield" && (
-        <g transform={`translate(${(px * 0.25).toFixed(1)}, 0)`}>
-          <path d={ridgePath(seed + 90, xSpan0, xSpanW, hy + 15, 105, 7, true)} fill={farMix("#47433e")} stroke={farInk} strokeWidth={4} />
-          <Smoke2D x={220} y={hy - 10} size={75} wind={0.4} seed={seed + 1} t={tSec} particlesScale={particlesScale} dark />
-          <Smoke2D x={820} y={hy - 6} size={90} wind={0.4} seed={seed + 5} t={tSec} particlesScale={particlesScale} dark />
-        </g>
-      )}
-
-      {kind === "coast" && (
-        <g transform={`translate(${(px * 0.25).toFixed(1)}, 0)`}>
-          <path d={ridgePath(seed + 95, xSpan0, xSpanW, hy + 10, 110, 5, false)} fill={farMix("#547561")} stroke={farInk} strokeWidth={4} />
-        </g>
-      )}
+        {kind === "coast" && (
+          <g>
+            <path d={ridgePath(seed + 95, xSpan0, xSpanW, hy + 10, 110, 7, false)} fill={farMix("#547561")} stroke={farInk} strokeWidth={3.2} />
+          </g>
+        )}
+      </g>
 
       {/* Full-bleed Water or Perspective-Graded Ground Base */}
       {kind === "open_sea" ? (
@@ -486,7 +520,7 @@ export const EnvSkyAndGround2D: React.FC<{
           x0={xSpan0}
           width={xSpanW}
           yTop={hy}
-          height={Math.max(400, 2200 - hy)}
+          height={Math.max(400, 2600 - hy)}
           colors={tod === "night" ? ["#1b3f66", "#153254", "#0f2642", "#091a2e"] : ["#2e6e9c", "#245a82", "#1b4668", "#13334e"]}
           foamColor={tod === "night" ? "#9dc6e3" : "#dcf0fc"}
           glintColor={tod === "night" ? "#f4ebc2" : tod === "golden" ? "#ffe09c" : undefined}
@@ -506,8 +540,8 @@ export const EnvSkyAndGround2D: React.FC<{
               <stop offset="100%" stopColor={groundMid} />
             </linearGradient>
           </defs>
-          <rect x={xSpan0} y={hy} width={xSpanW} height={Math.max(400, 2200 - hy)} fill={`url(#${groundGradId})`} />
-          <line x1={xSpan0} y1={hy} x2={xSpan0 + xSpanW} y2={hy} stroke={midInk} strokeWidth={3.5} />
+          <rect x={xSpan0} y={hy} width={xSpanW} height={Math.max(400, 2600 - hy)} fill={`url(#${groundGradId})`} />
+          <line x1={xSpan0} y1={hy} x2={xSpan0 + xSpanW} y2={hy} stroke={midInk} strokeWidth={3.2} />
 
           {kind === "coast" &&
             (() => {
@@ -529,16 +563,16 @@ export const EnvSkyAndGround2D: React.FC<{
                     rainImpacts={rainOn}
                   />
                   <path
-                    d={`M ${xSpan0} ${(shoreY - 8).toFixed(1)} Q 200 ${(shoreY + 12).toFixed(1)} 540 ${(shoreY - 4).toFixed(1)} T ${xSpan0 + xSpanW} ${(shoreY + 10).toFixed(1)} L ${xSpan0 + xSpanW} 2300 L ${xSpan0} 2300 Z`}
+                    d={`M ${xSpan0} ${(shoreY - 8 + surfPulse * 0.4).toFixed(1)} Q 200 ${(shoreY + 12 + surfPulse).toFixed(1)} 540 ${(shoreY - 4 - surfPulse * 0.5).toFixed(1)} T ${xSpan0 + xSpanW} ${(shoreY + 10 + surfPulse * 0.4).toFixed(1)} L ${xSpan0 + xSpanW} 2600 L ${xSpan0} 2600 Z`}
                     fill={`url(#${groundGradId})`}
                     stroke={INK}
-                    strokeWidth={5}
+                    strokeWidth={3.5}
                   />
                   <path
-                    d={`M ${xSpan0} ${(shoreY - 14).toFixed(1)} Q 200 ${(shoreY + 6).toFixed(1)} 540 ${(shoreY - 10).toFixed(1)} T ${xSpan0 + xSpanW} ${(shoreY + 4).toFixed(1)}`}
+                    d={`M ${xSpan0} ${(shoreY - 14 + surfPulse).toFixed(1)} Q 200 ${(shoreY + 6 + surfPulse).toFixed(1)} 540 ${(shoreY - 10 - surfPulse * 0.6).toFixed(1)} T ${xSpan0 + xSpanW} ${(shoreY + 4 + surfPulse).toFixed(1)}`}
                     fill="none"
                     stroke="#eef8ff"
-                    strokeWidth={9}
+                    strokeWidth={8}
                     strokeLinecap="round"
                     opacity={0.85}
                   />
@@ -872,7 +906,8 @@ export const envStageDrawables = (
   tSec: number,
   u: number,
   particlesScale: number,
-  weather = "clear"
+  weather = "clear",
+  timeOfDay = "day"
 ): EnvDrawable[] => {
   const kind = env.kind;
   const seed = env.seed ?? 1;
@@ -880,7 +915,24 @@ export const envStageDrawables = (
   const accent = env.accent;
   const isSnowy = kind === "himalaya_snow" || kind === "tent_camp_snow" || weather === "snow";
   const isWet = weather === "rain";
+  const sunDir = sunDirectionForEnv(kind);
   const out: EnvDrawable[] = [];
+
+  const setShadow = (id: string, wx: number, wz: number, fp: number, heightM: number, cam: Camera2D, water = false) =>
+    computeContactShadow({
+      kind: "set",
+      id,
+      envKind: kind,
+      timeOfDay,
+      weather,
+      wx,
+      wy: 0,
+      wz,
+      footprintM: fp,
+      heightM,
+      cam,
+      waterSurface: water,
+    });
 
   const addProp = (key: string, type: string, x: number, z: number, scale = 1, rotY = 0, params: Record<string, unknown> = {}) => {
     const fp = (PROP_FOOTPRINT_M[type] ?? 0.8) * scale;
@@ -890,20 +942,21 @@ export const envStageDrawables = (
       render: (cam) => {
         const p = projectPoint(x, 0, z, cam);
         if (!p.visible) return null;
+        const sh = setShadow(key, x, z, fp, fp * 1.4, cam, type === "bridge_span");
         return (
-          <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${(p.scale * scale).toFixed(4)})`}>
-            {type !== "bridge_span" && type !== "campfire" && (
-              <ContactShadow2D rx={fp * M / scale} ry={fp * M * 0.22 / scale} opacity={0.34} />
-            )}
-            <Prop2D
-              pr={{ type, params, x, y: 0, z, scale, rotY }}
-              tSec={tSec}
-              u={u}
-              particlesScale={particlesScale}
-              seed={seed + Math.round(x * 13 + z * 7)}
-              snow={isSnowy}
-              wet={isWet}
-            />
+          <g>
+            <ContactShadow2D spec={sh} />
+            <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${(p.scale * scale).toFixed(4)})`}>
+              <Prop2D
+                pr={{ type, params, x, y: 0, z, scale, rotY }}
+                tSec={tSec}
+                u={u}
+                particlesScale={particlesScale}
+                seed={seed + Math.round(x * 13 + z * 7)}
+                snow={isSnowy}
+                wet={isWet}
+              />
+            </g>
           </g>
         );
       },
@@ -920,9 +973,11 @@ export const envStageDrawables = (
           render: (cam) => {
             const p = projectPoint(x, 0, z, cam);
             return p.visible ? (
-              <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${p.scale.toFixed(4)})`}>
-                <ContactShadow2D rx={0.62 * sc * M} ry={0.14 * sc * M} opacity={0.32} />
-                <Rock2D col="#87909d" snow wet={isWet} scale={sc} />
+              <g>
+                <ContactShadow2D spec={setShadow(`hrk_${i}`, x, z, 0.62 * sc, 0.6 * sc, cam)} />
+                <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${p.scale.toFixed(4)})`}>
+                  <Rock2D col="#87909d" snow wet={isWet} scale={sc} />
+                </g>
               </g>
             ) : null;
           },
@@ -936,9 +991,11 @@ export const envStageDrawables = (
           render: (cam) => {
             const p = projectPoint(x, 0, z, cam);
             return p.visible ? (
-              <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${p.scale.toFixed(4)})`}>
-                <ContactShadow2D rx={0.85 * sc * M} ry={0.18 * sc * M} opacity={0.32} />
-                <PineTree2D col={accent ?? "#2f5a4a"} tSec={tSec} seed={seed + i} snow wet={isWet} scale={sc} />
+              <g>
+                <ContactShadow2D spec={setShadow(`htr_${i}`, x, z, 0.85 * sc, 2.5 * sc, cam)} />
+                <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${p.scale.toFixed(4)})`}>
+                  <PineTree2D col={accent ?? "#2f5a4a"} tSec={tSec} seed={seed + i} snow wet={isWet} scale={sc} />
+                </g>
               </g>
             ) : null;
           },
@@ -965,7 +1022,7 @@ export const envStageDrawables = (
           if (!p.visible) return null;
           return (
             <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${p.scale.toFixed(4)})`}>
-              <ContactShadow2D rx={1.15 * M} ry={0.22 * M} opacity={0.36} />
+              <ContactShadow2D rx={1.15 * M} ry={0.22 * M} cx={sunDir.dx * 0.22 * M} opacity={0.44} snow={snow} />
               {[0, 1, 2].map((row) =>
                 Array.from({ length: 4 - row }, (_, col) => (
                   <rect
@@ -995,7 +1052,7 @@ export const envStageDrawables = (
             if (!p.visible) return null;
             return (
               <g transform={`translate(${p.sx.toFixed(1)}, ${p.sy.toFixed(1)}) scale(${p.scale.toFixed(4)})`}>
-                <ContactShadow2D rx={0.8 * sc * M} ry={0.18 * sc * M} opacity={0.28} />
+                <ContactShadow2D rx={0.8 * sc * M} ry={0.18 * sc * M} cx={sunDir.dx * 0.28 * sc * M} opacity={0.42} snow={snow} />
                 {snow ? (
                   <PineTree2D col="#2f5a4a" tSec={tSec} seed={seed + i} snow wet={isWet} scale={sc} />
                 ) : (
@@ -1476,20 +1533,21 @@ export const envStageDrawables = (
   return out;
 };
 
-// ---------------------------------------------------------------- BLURRED DARK FOREGROUND FRAMING
+// ---------------------------------------------------------------- BLURRED DARK FOREGROUND FRAMING (1.35x near parallax)
 export const EnvForeground2D: React.FC<{
   env: EnvParams;
   tod?: TimeOfDay;
   framing?: "wide" | "medium" | "close";
   tSec: number;
-}> = ({ env, tod = "day", framing = "wide", tSec }) => {
+  cam?: Camera2D;
+}> = ({ env, tod = "day", framing = "wide", tSec, cam }) => {
   const kind = env.kind;
   if (kind === "tent_interior") {
     const sway = clothFlutter(tSec, 4, 6);
     return (
-      <g>
-        <polygon points={`-200,-200 72,-200 ${46 + sway},2020 -200,2020`} fill="#495032" stroke={INK} strokeWidth={7} />
-        <polygon points={`1280,-200 1008,-200 ${1034 + sway},2020 1280,2020`} fill="#495032" stroke={INK} strokeWidth={7} />
+      <g transform={cam?.layers.near.transform}>
+        <polygon points={`-420,-420 72,-420 ${46 + sway},2320 -420,2320`} fill="#495032" stroke={INK} strokeWidth={8} />
+        <polygon points={`1500,-420 1008,-420 ${1034 + sway},2320 1500,2320`} fill="#495032" stroke={INK} strokeWidth={8} />
       </g>
     );
   }
@@ -1501,44 +1559,43 @@ export const EnvForeground2D: React.FC<{
   const darkCol = mix("#0d1016", SKY[tod].top, 0.14);
   const op = isWide ? 0.88 : 0.42;
 
-  // Build organic multi-point foreground silhouette framing on wide/establishing shots (lighter outer corners on medium)
   let shapes: React.ReactNode;
   if (kind === "open_sea") {
     const wy = 1825 + 14 * Math.sin(tSec * 1.9);
     shapes = (
       <path
-        d={`M -300 ${wy} Q 180 ${wy - 26} 540 ${wy + 8} T 1380 ${wy - 12} L 1380 2120 L -300 2120 Z`}
+        d={`M -480 ${wy} Q 180 ${wy - 26} 540 ${wy + 8} T 1560 ${wy - 12} L 1560 2320 L -480 2320 Z`}
         fill={darkCol}
       />
     );
   } else if (kind === "forest" || kind === "village" || kind === "bridge" || kind === "coast") {
     shapes = (
       <g fill={darkCol}>
-        <path d={`M -90 2020 L -90 1630 L ${28 + sw} 1668 L 54 1712 L ${108 + sw2} 1742 L 135 1795 L ${192 + sw} 1842 L 245 1908 L 315 2020 Z`} />
-        <path d={`M 1170 2020 L 1170 1640 L ${1052 + sw2} 1675 L 1020 1720 L ${968 + sw} 1752 L 938 1805 L ${885 + sw2} 1852 L 832 1915 L 765 2020 Z`} />
-        {isWide && <path d={`M -120 2020 L 180 1898 L 390 ${1924 + sw * 0.3} L 680 1922 L 905 ${1896 - sw2 * 0.3} L 1200 2020 Z`} />}
+        <path d={`M -340 2280 L -340 1630 L ${28 + sw} 1668 L 54 1712 L ${108 + sw2} 1742 L 135 1795 L ${192 + sw} 1842 L 245 1908 L 315 2280 Z`} />
+        <path d={`M 1420 2280 L 1420 1640 L ${1052 + sw2} 1675 L 1020 1720 L ${968 + sw} 1752 L 938 1805 L ${885 + sw2} 1852 L 832 1915 L 765 2280 Z`} />
+        {isWide && <path d={`M -340 2280 L 180 1898 L 390 ${1924 + sw * 0.3} L 680 1922 L 905 ${1896 - sw2 * 0.3} L 1420 2280 Z`} />}
       </g>
     );
   } else if (kind === "himalaya_snow" || kind === "tent_camp_snow") {
     shapes = (
       <g fill={darkCol}>
-        <path d={`M -140 2020 L -140 1725 L ${12 + sw} 1755 L 75 1785 L ${142 + sw2} 1835 L 220 1895 L 330 2020 Z`} />
-        <path d={`M 1220 2020 L 1220 1720 L ${1068 + sw2} 1752 L 1005 1782 L ${938 + sw} 1832 L 860 1892 L 750 2020 Z`} />
-        {isWide && <path d={`M -120 2020 L 240 1905 L 540 ${1932 + sw * 0.3} L 840 1905 L 1200 2020 Z`} />}
+        <path d={`M -340 2280 L -340 1725 L ${12 + sw} 1755 L 75 1785 L ${142 + sw2} 1835 L 220 1895 L 330 2280 Z`} />
+        <path d={`M 1420 2280 L 1420 1720 L ${1068 + sw2} 1752 L 1005 1782 L ${938 + sw} 1832 L 860 1892 L 750 2280 Z`} />
+        {isWide && <path d={`M -340 2280 L 240 1905 L 540 ${1932 + sw * 0.3} L 840 1905 L 1420 2280 Z`} />}
       </g>
     );
   } else {
     shapes = (
       <g fill={darkCol}>
-        <path d={`M -120 2020 L -120 1755 L ${18 + sw} 1782 L 82 1825 L ${156 + sw2} 1875 L 270 2020 Z`} />
-        <path d={`M 1200 2020 L 1200 1750 L ${1062 + sw2} 1778 L 998 1820 L ${924 + sw} 1872 L 810 2020 Z`} />
-        {isWide && <path d="M -140 2020 L 220 1912 L 540 1936 L 860 1912 L 1220 2020 Z" />}
+        <path d={`M -340 2280 L -340 1755 L ${18 + sw} 1782 L 82 1825 L ${156 + sw2} 1875 L 270 2280 Z`} />
+        <path d={`M 1420 2280 L 1420 1750 L ${1062 + sw2} 1778 L 998 1820 L ${924 + sw} 1872 L 810 2280 Z`} />
+        {isWide && <path d="M -340 2280 L 220 1912 L 540 1936 L 860 1912 L 1420 2280 Z" />}
       </g>
     );
   }
 
   return (
-    <g opacity={op.toFixed(2)}>
+    <g transform={cam?.layers.near.transform} opacity={op.toFixed(2)}>
       <defs>
         <filter id="fg-edge-blur" x="-15%" y="-15%" width="130%" height="130%">
           <feGaussianBlur stdDeviation={isWide ? "6.5" : "5.0"} />

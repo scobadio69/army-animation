@@ -162,7 +162,7 @@ export const computeContactShadow = (opts: {
 type ShotShadowInput = Pick<ShotPlan, "env" | "timeOfDay" | "weather" | "camera" | "actors" | "vehicles" | "props"> &
   Partial<Pick<ShotPlan, "from" | "to" | "transition">>;
 
-/** Collect contact shadows for every actor, prop and vehicle in a shot (guaranteeing 100% coverage). */
+// Collect contact shadows for every actor, prop and vehicle in a shot (guaranteeing 100% coverage).
 export const collectShotContactShadows = (shot: ShotShadowInput, u: number, tSec: number): {
   sunDir: SunDirSpec;
   isSnow: boolean;

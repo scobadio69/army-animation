@@ -436,7 +436,8 @@ const VectorEye: React.FC<{
   sideSign: -1 | 1;
   strW: number;
   detW: number;
-}> = ({ cx, cy, rx, ry, rig, sideSign, strW, detW }) => {
+  uid: string;
+}> = ({ cx, cy, rx, ry, rig, sideSign, strW, detW, uid }) => {
   const f = rig.face;
   if (f.eyeShape === "dash" || f.upperLidFrac >= 0.92) {
     return (
@@ -485,7 +486,7 @@ const VectorEye: React.FC<{
   const px = cx + f.lookX * rx * 0.34;
   const py = cy + 0.5;
   const pupilR = Math.max(3.2, rx * 0.42 * f.pupilScale);
-  const clipId = `eye_${Math.round(cx)}_${Math.round(cy)}_${sideSign}`;
+  const clipId = `eye_${uid}_${sideSign}`;
 
   return (
     <g>
@@ -524,7 +525,7 @@ const VectorEye: React.FC<{
   );
 };
 
-const renderVectorFace = (rig: ActorRig, strW: number, detW: number): React.ReactNode => {
+const renderVectorFace = (rig: ActorRig, strW: number, detW: number, uid: string): React.ReactNode => {
   if (rig.backView) return null;
   const { cx, cy, rx, ry, tiltDeg } = rig.segments.head;
   const f = rig.face;
@@ -601,7 +602,7 @@ const renderVectorFace = (rig: ActorRig, strW: number, detW: number): React.Reac
     <g transform={`rotate(${tiltDeg.toFixed(2)}, ${cx.toFixed(1)}, ${cy.toFixed(1)})`}>
       {rig.sideView ? (
         <>
-          <VectorEye cx={cx + rx * 0.42} cy={eyeY} rx={eyeRx * 0.92} ry={eyeRy} rig={rig} sideSign={1} strW={strW} detW={detW} />
+          <VectorEye cx={cx + rx * 0.42} cy={eyeY} rx={eyeRx * 0.92} ry={eyeRy} rig={rig} sideSign={1} strW={strW} detW={detW} uid={uid} />
           {/* Tapered vector eyebrow */}
           <path
             d={`M ${(cx + rx * 0.62).toFixed(1)} ${(browY + f.browInnerY).toFixed(1)} Q ${(cx + rx * 0.4).toFixed(1)} ${(browY - 4 + (f.browInnerY + f.browOuterY) * 0.5).toFixed(1)} ${(cx + rx * 0.16).toFixed(1)} ${(browY + f.browOuterY).toFixed(1)}`}
@@ -645,7 +646,7 @@ const renderVectorFace = (rig: ActorRig, strW: number, detW: number): React.Reac
             const ex = cx + side * rx * 0.4;
             return (
               <g key={side}>
-                <VectorEye cx={ex} cy={eyeY} rx={eyeRx} ry={eyeRy} rig={rig} sideSign={side} strW={strW} detW={detW} />
+                <VectorEye cx={ex} cy={eyeY} rx={eyeRx} ry={eyeRy} rig={rig} sideSign={side} strW={strW} detW={detW} uid={uid} />
                 <path
                   d={`M ${(ex - side * 12 * u).toFixed(1)} ${(browY + f.browInnerY).toFixed(1)} Q ${ex.toFixed(1)} ${(browY - 3 + (f.browInnerY + f.browOuterY) * 0.5).toFixed(1)} ${(ex + side * 12 * u).toFixed(1)} ${(browY + f.browOuterY).toFixed(1)}`}
                   fill="none"
@@ -1232,7 +1233,7 @@ export const Actor2D: React.FC<Actor2DProps> = ({ rig, tSec, uid, fireBounce = 0
         </g>
 
         {/* Vector facial features + beard/moustache */}
-        {renderVectorFace(rig, strW, detW)}
+        {renderVectorFace(rig, strW, detW, uid)}
 
         {/* Headgear / hair */}
         {renderHatGeometry(rig, strW, detW, false)}

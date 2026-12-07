@@ -7,48 +7,22 @@ import { lerp } from "../engine/geo";
 import { STAGE } from "./camera2d";
 import { clothFlutter, Fire2D, flagWave, hairSway, INK_2D, Smoke2D, WetSpecularStreak } from "./fx2d";
 
+import { PROP_FOOTPRINT_M, VEHICLE_FOOTPRINT_M } from "./shadows2d";
+
+export { PROP_FOOTPRINT_M, VEHICLE_FOOTPRINT_M };
+
 const M = STAGE.ppm; // 220 units per metre
 const INK = INK_2D;
 
-/** Common ink outline style for primary silhouettes (~7 px at scale 1 on 1080 wide) */
-const inkStyle = (w = 7) => ({
+/** Outline weight hierarchy at 1080 wide: silhouette ~8 px, interior structure ~3 px, fine detail ~1.5 px */
+const inkStyle = (w = 8) => ({
   stroke: INK,
   strokeWidth: w,
   strokeLinejoin: "round" as const,
   strokeLinecap: "round" as const,
 });
-
-// Approximate ground footprint half-width (metres) for soft contact shadow ellipses
-export const PROP_FOOTPRINT_M: Record<string, number> = {
-  flag_india: 0.62,
-  tent: 2.65,
-  bell_tent: 1.95,
-  crates: 1.05,
-  campfire: 0.72,
-  wreath: 0.52,
-  signpost: 0.34,
-  memorial_stone: 0.92,
-  bench: 1.05,
-  field_gun_display: 2.15,
-  medical_aid_box: 0.62,
-  lifejacket: 0.48,
-  khukri: 0.72,
-  horses: 1.95,
-  bridge_span: 3.9,
-  train_coach: 4.85,
-  stretcher: 1.15,
-  radio_set: 0.62,
-  oxygen_cylinder: 0.48,
-};
-
-export const VEHICLE_FOOTPRINT_M: Record<string, number> = {
-  patrol_ship: 10.5,
-  transport_aircraft: 7.5,
-  fighter_jet: 5.5,
-  helicopter: 3.2,
-  truck: 4.1,
-  jeep: 2.0,
-};
+const structStyle = (w = 3) => inkStyle(w);
+const detailStyle = (w = 1.6) => inkStyle(w);
 
 const Roundel2D: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => (
   <g>
@@ -552,7 +526,7 @@ export const Prop2D: React.FC<Prop2DProps> = ({ pr, tSec, particlesScale, seed =
           <polygon points={`${-2.5 * M},0 ${-2.5 * M},${-1.3 * M} 0,${-2.9 * M} ${2.5 * M},${-1.3 * M} ${2.5 * M},0`} fill={col} {...inkStyle(8)} />
           {/* Slight right shadow panel on tent wall */}
           <polygon points={`0,${-2.9 * M} ${2.5 * M},${-1.3 * M} ${2.5 * M},0 0,0`} fill="#1c222a" opacity={0.1} />
-          <polygon points={`${-2.6 * M},${-1.26 * M} 0,${-2.92 * M} ${2.6 * M},${-1.26 * M} ${2.5 * M},${-1.38 * M} 0,${-3.02 * M} ${-2.5 * M},${-1.38 * M}`} fill={roofCol} {...inkStyle(6)} />
+          <polygon points={`${-2.6 * M},${-1.26 * M} 0,${-2.92 * M} ${2.6 * M},${-1.26 * M} ${2.5 * M},${-1.38 * M} 0,${-3.02 * M} ${-2.5 * M},${-1.38 * M}`} fill={roofCol} {...structStyle(3.2)} />
           {hasSnow && (
             <g>
               {/* Lit snow cap left + cool blue shadow snow cap right */}
@@ -605,14 +579,14 @@ export const Prop2D: React.FC<Prop2DProps> = ({ pr, tSec, particlesScale, seed =
       const sway = clothFlutter(tSec, seed, 2.2);
       return (
         <g transform={`scale(${flip}, 1)`}>
-          <rect x={-0.6 * M} y={-0.8 * M} width={1.0 * M} height={0.8 * M} fill="#8a6a42" {...inkStyle(7)} />
-          <line x1={-0.6 * M} y1={-0.8 * M} x2={0.4 * M} y2={0} stroke="#63492b" strokeWidth={5} />
-          <line x1={-0.6 * M} y1={-0.4 * M} x2={0.4 * M} y2={-0.4 * M} stroke={INK} strokeWidth={4} />
-          <rect x={-0.25 * M} y={-0.6 * M} width={0.3 * M} height={0.32 * M} fill="#e9e2d0" stroke={INK} strokeWidth={3.5} />
-          <rect x={0.42 * M} y={-0.7 * M} width={0.88 * M} height={0.7 * M} fill="#7d5f3b" {...inkStyle(7)} />
-          <line x1={0.42 * M} y1={-0.7 * M} x2={1.3 * M} y2={0} stroke="#574026" strokeWidth={5} />
-          <rect x={-0.1 * M} y={-1.38 * M} width={0.84 * M} height={0.6 * M} fill="#96754b" {...inkStyle(7)} />
-          <line x1={-0.1 * M} y1={-1.08 * M} x2={0.74 * M} y2={-1.08 * M} stroke="#5d462b" strokeWidth={4} />
+          <rect x={-0.6 * M} y={-0.8 * M} width={1.0 * M} height={0.8 * M} fill="#8a6a42" {...inkStyle(8)} />
+          <line x1={-0.6 * M} y1={-0.8 * M} x2={0.4 * M} y2={0} stroke="#63492b" strokeWidth={2.4} />
+          <line x1={-0.6 * M} y1={-0.4 * M} x2={0.4 * M} y2={-0.4 * M} {...structStyle(3.2)} />
+          <rect x={-0.25 * M} y={-0.6 * M} width={0.3 * M} height={0.32 * M} fill="#e9e2d0" {...detailStyle(1.8)} />
+          <rect x={0.42 * M} y={-0.7 * M} width={0.88 * M} height={0.7 * M} fill="#7d5f3b" {...inkStyle(8)} />
+          <line x1={0.42 * M} y1={-0.7 * M} x2={1.3 * M} y2={0} stroke="#574026" strokeWidth={2.4} />
+          <rect x={-0.1 * M} y={-1.38 * M} width={0.84 * M} height={0.6 * M} fill="#96754b" {...inkStyle(8)} />
+          <line x1={-0.1 * M} y1={-1.08 * M} x2={0.74 * M} y2={-1.08 * M} stroke="#5d462b" strokeWidth={1.8} />
           {hasSnow && (
             <g>
               <path d={`M ${-0.15 * M} ${-1.38 * M} Q ${0.32 * M} ${-1.56 * M} ${0.78 * M} ${-1.38 * M} L ${0.78 * M} ${-1.26 * M} Q ${0.3 * M} ${-1.22 * M} ${-0.15 * M} ${-1.28 * M} Z`} fill="#eff6fd" {...inkStyle(4)} />
@@ -815,13 +789,13 @@ export const Prop2D: React.FC<Prop2DProps> = ({ pr, tSec, particlesScale, seed =
       return (
         <g transform={`scale(${flip}, 1)`}>
           {horses.map((h, i) => {
-            const nod = 2.6 * Math.sin(tSec * 1.8 + h.phase + seed);
-            // Periodic crisp tail flick: bursts upward & outward over ~0.35 s every 1.9 s
-            const flickCyc = ((tSec * 0.55 + h.phase * 0.25 + seed * 0.1) % 1 + 1) % 1;
-            const flickWave = flickCyc < 0.28 ? Math.sin((flickCyc / 0.28) * Math.PI) : 0;
-            const tailX = hairSway(tSec, seed + i * 5, 9) - flickWave * 0.42 * M;
-            const tailY = -flickWave * 0.38 * M;
-            const stepLift = 0.06 * M * Math.max(0, Math.sin(tSec * 2.1 + h.phase));
+            const nod = 2.8 * Math.sin(tSec * 2.1 + h.phase + seed);
+            // Periodic crisp tail flick: bursts upward & outward every ~1.25 s, staggered across horses
+            const flickCyc = ((tSec * 0.8 + h.phase * 0.31 + seed * 0.1) % 1 + 1) % 1;
+            const flickWave = flickCyc < 0.34 ? Math.sin((flickCyc / 0.34) * Math.PI) : 0;
+            const tailX = hairSway(tSec, seed + i * 5, 11) - flickWave * 0.46 * M;
+            const tailY = -flickWave * 0.42 * M;
+            const stepLift = 0.08 * M * Math.max(0, Math.sin(tSec * 2.4 + h.phase));
             const farCoat = "#442b1d";
 
             const drawLeg = (
